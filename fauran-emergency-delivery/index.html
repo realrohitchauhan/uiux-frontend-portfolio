@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fauran — Urgent Delivery, No App, No Signup</title>
+  <meta
+    name="description"
+    content="Browser-first emergency two-wheeler delivery for urgent documents, medicine, keys, and chargers. No app download, no signup."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- ================= LEFT: CASE STUDY CONTEXT & FAILURE SIMULATOR ================= -->
+    <aside class="inspector-panel" aria-label="UX Prototype Controls">
+      <div class="inspector-head">
+        <div class="logo-lockup">
+          <span class="logo-badge" aria-hidden="true">F</span>
+          <div>
+            <strong>Fauran</strong>
+            <span>Browser-First Emergency Delivery</span>
+          </div>
+        </div>
+        <span class="tag-proto">UX PROTOTYPE</span>
+      </div>
+
+      <p class="inspector-intro">
+        Built around one promise: <strong>urgent delivery, no app, no signup.</strong>
+        Walk through the calm mobile-browser flow on the right, or trigger any
+        designed failure state below.
+      </p>
+
+      <div class="sim-section">
+        <span class="sim-label">1. JUMP TO CUSTOMER SCREEN</span>
+        <div class="sim-btn-grid">
+          <button type="button" class="sim-btn active" data-screen="book">1. Book</button>
+          <button type="button" class="sim-btn" data-screen="verify">2. Verify</button>
+          <button type="button" class="sim-btn" data-screen="review">3. Review &amp; Pay</button>
+          <button type="button" class="sim-btn" data-screen="track">4. Live Track</button>
+          <button type="button" class="sim-btn" data-screen="delivered">5. Delivered</button>
+        </div>
+      </div>
+
+      <div class="sim-section">
+        <span class="sim-label">2. TEST FAILURE &amp; EDGE-CASE STATES</span>
+        <div class="sim-btn-list">
+          <button type="button" class="sim-edge" data-edge="wa-waiting">
+            <span>WhatsApp Return Interrupted</span>
+            <em>Session recovery</em>
+          </button>
+          <button type="button" class="sim-edge" data-edge="payment-pending">
+            <span>UPI App Switch / Payment Pending</span>
+            <em>Amber hold state</em>
+          </button>
+          <button type="button" class="sim-edge" data-edge="no-rider">
+            <span>No Rider Found Nearby</span>
+            <em>Optional Priority Boost</em>
+          </button>
+          <button type="button" class="sim-edge" data-edge="wrong-pin">
+            <span>Wrong Delivery PIN at Drop-off</span>
+            <em>Calm retry + support</em>
+          </button>
+          <button type="button" class="sim-edge" data-edge="cancel">
+            <span>Cancel Booking Flow</span>
+            <em>Clear refund rule</em>
+          </button>
+        </div>
+      </div>
+
+      <div class="principles-box">
+        <span class="sim-label">DESIGN PRINCIPLES APPLIED</span>
+        <ul>
+          <li><strong>Speed over completeness:</strong> Phone only upfront; name/email after delivery.</li>
+          <li><strong>Receiver Pays:</strong> 1-tap WhatsApp UPI link for split sender/receiver emergencies.</li>
+          <li><strong>Calm colour system:</strong> Deep Navy + Calm Green; Amber for pending; Red only for errors.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ================= RIGHT: AUTHENTIC MOBILE BROWSER FRAME ================= -->
+    <main class="stage-area">
+      <div class="phone-frame">
+        <!-- Mobile Status + Browser Address Bar -->
+        <div class="browser-chrome">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span>5G • 84%</span>
+          </div>
+          <div class="address-bar">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <span class="url-text" id="browserUrl">fauran.in/book</span>
+            <button type="button" class="reset-icon" id="resetFlowBtn" title="Restart flow" aria-label="Restart booking flow">↻</button>
+          </div>
+          <div class="progress-rail">
+            <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Viewport Content -->
+        <div class="mobile-viewport" id="mobileViewport">
+
+          <!-- ========== SCREEN 1: BOOK ========== -->
+          <section class="screen active" id="screen-book">
+            <header class="app-header">
+              <div class="brand-inline">
+                <span class="brand-dot" aria-hidden="true">F</span>
+                <strong>Fauran</strong>
+              </div>
+              <button type="button" class="link-pill" id="openAllowedBtn">What’s allowed?</button>
+            </header>
+
+            <div class="hero-strip">
+              <h1>Urgent delivery, no app needed.</h1>
+              <p>Verified two-wheeler riders for small, time-critical items.</p>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="preset-chip" id="fillPresetBtn">
+                ⚡ Fill exam admit card example
+              </button>
+            </div>
+
+            <div class="card-block">
+              <span class="block-label">WHAT ARE YOU SENDING?</span>
+              <div class="template-grid" role="group" aria-label="Item templates">
+                <button type="button" class="tpl-btn active" data-item="Urgent Document">📄 Document</button>
+                <button type="button" class="tpl-btn" data-item="Medicine / Rx">💊 Medicine</button>
+                <button type="button" class="tpl-btn" data-item="Keys / Wallet">🔑 Keys</button>
+                <button type="button" class="tpl-btn" data-item="Charger / Tech">🔌 Charger</button>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <span class="block-label">PICKUP &amp; DROP ROUTE</span>
+              <div class="route-inputs">
+                <div class="field-wrap">
+                  <label for="pickupInput">Pickup Location</label>
+                  <input type="text" id="pickupInput" value="Home, 12th Main Indiranagar" placeholder="Enter pickup address or landmark" />
+                </div>
+                <div class="field-wrap">
+                  <label for="dropInput">Drop Location</label>
+                  <input type="text" id="dropInput" value="St. Joseph’s Exam Hall, MG Road" placeholder="Enter drop address or paste Maps link" />
+                </div>
+              </div>
+
+              <div class="handover-toggle">
+                <span>Who hands over at pickup?</span>
+                <div class="mini-seg">
+                  <button type="button" class="seg-opt active" data-handover="Me">Me</button>
+                  <button type="button" class="seg-opt" data-handover="Parent / Family at home">Someone else</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <span class="block-label">CHOOSE SPEED (FIXED PRICE)</span>
+              <div class="tier-stack" role="radiogroup" aria-label="Urgency tier">
+                <button type="button" class="tier-opt active" data-tier="Now (20–40 min)" data-price="149">
+                  <div>
+                    <strong>Now • 20–40 min</strong>
+                    <span>Priority rider dispatch</span>
+                  </div>
+                  <b>₹149</b>
+                </button>
+                <button type="button" class="tier-opt" data-tier="Within 1 hour" data-price="99">
+                  <div>
+                    <strong>Within 1 hour</strong>
+                    <span>Standard urgent window</span>
+                  </div>
+                  <b>₹99</b>
+                </button>
+                <button type="button" class="tier-opt" data-tier="Today (3–4 hrs)" data-price="69">
+                  <div>
+                    <strong>Today • 3–4 hrs</strong>
+                    <span>Same-day calm slot</span>
+                  </div>
+                  <b>₹69</b>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="toVerifyBtn">
+              Continue with Phone Number →
+            </button>
+          </section>
+
+          <!-- ========== SCREEN 2: VERIFY (WHATSAPP-FIRST) ========== -->
+          <section class="screen" id="screen-verify">
+            <button type="button" class="back-btn" data-go="book">← Edit route</button>
+            <h2 class="screen-title">Verify your phone number</h2>
+            <p class="screen-sub">No password, no name or email required. Just one quick check so your rider can reach you.</p>
+
+            <div class="card-block">
+              <label for="phoneInput" class="block-label">MOBILE NUMBER</label>
+              <div class="phone-input-row">
+                <span class="cc-box">+91</span>
+                <input type="tel" id="phoneInput" value="9876543210" maxlength="10" placeholder="10-digit number" />
+              </div>
+            </div>
+
+            <!-- Primary WhatsApp-first verification -->
+            <div class="wa-verify-box" id="waDefaultState">
+              <button type="button" class="btn btn-whatsapp btn-full" id="startWaVerifyBtn">
+                Verify via WhatsApp (No OTP needed)
+              </button>
+              <p class="calm-hint">Opens a pre-filled WhatsApp message. Sending it verifies your number immediately.</p>
+
+              <div class="fallback-links">
+                <button type="button" class="text-link" id="showSmsBtn">Use SMS OTP instead</button>
+                <span>•</span>
+                <button type="button" class="text-link" id="showCallBtn">Get Voice Call code</button>
+              </div>
+            </div>
+
+            <!-- Persistent Waiting / Interrupted Recovery State -->
+            <div class="amber-banner hidden" id="waWaitingState">
+              <strong>Waiting for WhatsApp confirmation</strong>
+              <p>If WhatsApp didn’t bring you back automatically, tap below or switch to SMS / voice call.</p>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="confirmWaDoneBtn">I’ve sent the message ✓</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="switchToSmsFromWaitBtn">Send SMS code</button>
+              </div>
+            </div>
+
+            <!-- SMS / Voice OTP Fallback -->
+            <div class="card-block hidden" id="otpFallbackBox">
+              <span class="block-label" id="otpMethodLabel">ENTER 4-DIGIT SMS CODE (DEMO: 1234)</span>
+              <div class="otp-row">
+                <input type="text" id="otpInput" value="1234" maxlength="4" inputmode="numeric" aria-label="4-digit verification code" />
+                <button type="button" class="btn btn-primary" id="verifyOtpBtn">Verify</button>
+              </div>
+              <div class="inline-error hidden" id="otpErrorMsg">Code didn’t match. Try 1234 or tap Voice Call below.</div>
+              <div class="fallback-links" style="margin-top: 0.75rem;">
+                <button type="button" class="text-link" id="resendOtpBtn">Resend code</button>
+                <span>•</span>
+                <button type="button" class="text-link" id="voiceFallbackBtn">Call me with code</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== SCREEN 3: REVIEW & PAYMENT ========== -->
+          <section class="screen" id="screen-review">
+            <button type="button" class="back-btn" data-go="verify">← Back</button>
+            <h2 class="screen-title">Review &amp; pay</h2>
+            <p class="screen-sub">Fixed fare locked before dispatch. Zero surge or hidden fees.</p>
+
+            <div class="summary-card">
+              <div class="sum-row">
+                <span>Item</span>
+                <strong id="revItem">Urgent Document</strong>
+              </div>
+              <div class="sum-row">
+                <span>Pickup</span>
+                <strong id="revPickup">Home, 12th Main Indiranagar</strong>
+              </div>
+              <div class="sum-row">
+                <span>Drop</span>
+                <strong id="revDrop">St. Joseph’s Exam Hall, MG Road</strong>
+              </div>
+              <div class="sum-row">
+                <span>Handover by</span>
+                <strong id="revHandover">Me</strong>
+              </div>
+              <div class="sum-row">
+                <span>Speed Tier</span>
+                <strong id="revTier">Now (20–40 min)</strong>
+              </div>
+            </div>
+
+            <!-- Optional Tamper-Evident Packet (per Final Essay) -->
+            <label class="addon-card">
+              <input type="checkbox" id="sealedPacketCheck" />
+              <div>
+                <strong>Add sealed tamper-evident pouch (+₹25)</strong>
+                <span>Optional. Rider seals your document in front of you; otherwise uses your own envelope + pickup photo.</span>
+              </div>
+            </label>
+
+            <!-- Who Pays Switch (Student + Parent split scenario!) -->
+            <div class="card-block">
+              <span class="block-label">WHO IS PAYING?</span>
+              <div class="payer-tabs">
+                <button type="button" class="payer-btn active" data-payer="self">I pay now</button>
+                <button type="button" class="payer-btn" data-payer="receiver">Receiver / Family pays</button>
+              </div>
+              <div class="payer-note hidden" id="receiverPayBox">
+                A 1-tap UPI payment link will be sent on WhatsApp to the pickup/receiver contact. Dispatch starts once paid.
+              </div>
+            </div>
+
+            <!-- Safety Declaration -->
+            <label class="declare-check">
+              <input type="checkbox" id="declareSafe" checked />
+              <span>I confirm this parcel contains no cash, alcohol, or restricted items.</span>
+            </label>
+
+            <div class="inline-error hidden" id="declareError">Please confirm the safety declaration above to proceed.</div>
+
+            <!-- Payment Pending State (Edge Case) -->
+            <div class="amber-banner hidden" id="paymentPendingBanner">
+              <strong>Waiting for UPI confirmation</strong>
+              <p>Switched away to GPay/PhonePe? Tap below to check payment status without losing your booking.</p>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="retryPayConfirmBtn">Payment completed ✓</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="switchCardBtn">Try Card instead</button>
+              </div>
+            </div>
+
+            <div class="pay-footer">
+              <div>
+                <span>Total Fixed Fare</span>
+                <strong id="totalFareDisplay">₹149</strong>
+              </div>
+              <button type="button" class="btn btn-primary" id="payAndDispatchBtn">
+                Pay via UPI &amp; Dispatch
+              </button>
+            </div>
+            <p class="cash-note">Prepaid digital only (UPI / Card) for rider safety &amp; fast handovers.</p>
+          </section>
+
+          <!-- ========== SCREEN 4: LIVE TRACKING & RIDER ========== -->
+          <section class="screen" id="screen-track">
+            <div class="track-status-pill" id="trackStatusPill">
+              <span class="green-dot" aria-hidden="true"></span>
+              <span id="trackHeadline">Rider assigned • Reaching pickup in 4 min</span>
+            </div>
+
+            <!-- Simulated Live Route Visual -->
+            <div class="map-sim">
+              <div class="map-route-line">
+                <span class="node node-done" title="Pickup">P</span>
+                <div class="track-bar"><div class="track-bar-fill" id="trackBarFill" style="width: 35%;"></div></div>
+                <span class="node" title="Drop">D</span>
+              </div>
+              <div class="map-meta">
+                <span>Live Map • Auto-refreshes when tab returns</span>
+                <strong id="etaText">ETA: 22 mins</strong>
+              </div>
+            </div>
+
+            <!-- Verified Rider Card -->
+            <div class="rider-card">
+              <div class="rider-avatar" aria-hidden="true">AK</div>
+              <div class="rider-info">
+                <strong>Arvind Kumar <span class="verified-badge">✓ Verified</span></strong>
+                <span>4.9★ (640 urgent drops) • KA-03-EL-4912</span>
+              </div>
+              <a href="tel:+919876543210" class="call-rider-btn" aria-label="Call rider">Call</a>
+            </div>
+
+            <!-- Delivery PIN Card -->
+            <div class="pin-card">
+              <div>
+                <span>HANDOVER DELIVERY PIN</span>
+                <strong id="deliveryPinCode">4 8 2 9</strong>
+                <em>Share this PIN only with the receiver at drop-off.</em>
+              </div>
+            </div>
+
+            <!-- Edge Case: No Rider Found -->
+            <div class="amber-banner hidden" id="noRiderBanner">
+              <strong>No riders accepted within 1.5 km yet</strong>
+              <p>All nearby two-wheelers are on active drops. You can widen the search calmly or add a priority boost.</p>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="widenRadiusBtn">Widen to 3 km (Free)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="boostRiderBtn">Add +₹30 Priority Boost</button>
+              </div>
+            </div>
+
+            <!-- Edge Case: Wrong Delivery PIN -->
+            <div class="error-banner hidden" id="wrongPinBanner">
+              <strong>Incorrect PIN entered at drop-off (1 of 3 tries left)</strong>
+              <p>Ask the receiver to check the WhatsApp tracking link, or verify via call with support.</p>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="resolvePinBtn">Verify via Receiver Call</button>
+              </div>
+            </div>
+
+            <!-- Edge Case: Cancel Flow -->
+            <div class="amber-banner hidden" id="cancelFlowBanner">
+              <strong>Cancel this urgent booking?</strong>
+              <p>Rider hasn’t picked up the item yet. Full ₹149 refund returns to your UPI within 2 hours.</p>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-danger btn-sm" id="confirmCancelBtn">Confirm Cancel</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="keepBookingBtn">Keep Rider</button>
+              </div>
+            </div>
+
+            <div class="track-actions">
+              <button type="button" class="btn btn-whatsapp btn-sm btn-full" id="shareWaTrackBtn">
+                Share Live Tracking Link on WhatsApp
+              </button>
+              <div class="track-sub-actions">
+                <button type="button" class="text-link" id="openCancelBtn">Cancel booking</button>
+                <button type="button" class="btn btn-primary btn-sm" id="simulateDeliveredBtn">Mark Handover Complete →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== SCREEN 5: DELIVERED + POST-TASK OPTIONAL DETAILS ========== -->
+          <section class="screen" id="screen-delivered">
+            <div class="delivered-hero">
+              <div class="done-check" aria-hidden="true">✓</div>
+              <h2>Delivered Safely</h2>
+              <p id="deliveredSummary">Handover verified with PIN 4829 • Proof photo saved</p>
+            </div>
+
+            <div class="proof-card">
+              <div class="proof-badge">PROOF OF DELIVERY</div>
+              <p>Closed pouch photographed at pickup &amp; handed directly to receiver.</p>
+            </div>
+
+            <div class="card-block">
+              <span class="block-label">RATE YOUR RIDER (ARVIND KUMAR)</span>
+              <div class="star-row" id="starRow" role="group" aria-label="Rate rider 1 to 5 stars">
+                <button type="button" class="star-btn" data-star="1">★</button>
+                <button type="button" class="star-btn" data-star="2">★</button>
+                <button type="button" class="star-btn" data-star="3">★</button>
+                <button type="button" class="star-btn" data-star="4">★</button>
+                <button type="button" class="star-btn active" data-star="5">★</button>
+              </div>
+            </div>
+
+            <div class="card-block">
+              <span class="block-label">OPTIONAL DETAILS (NOW THAT YOU’RE CALM)</span>
+              <p class="calm-hint" style="margin-bottom: 0.75rem;">Save these only if you want email receipts or faster booking next time.</p>
+              <div class="route-inputs">
+                <input type="text" id="postName" placeholder="Your Name (optional)" aria-label="Your Name" />
+                <input type="email" id="postEmail" placeholder="Email for receipt (optional)" aria-label="Email for receipt" />
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm btn-full" id="saveOptionalBtn" style="margin-top: 0.75rem;">
+                Save Optional Receipt Details
+              </button>
+              <div class="success-note hidden" id="savedOptionalNote">Receipt sent &amp; preferences saved.</div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="bookAnotherBtn">
+              Done • Start New Urgent Booking
+            </button>
+          </section>
+        </div>
+
+        <!-- Allowed Items Modal inside Phone -->
+        <div class="modal-sheet hidden" id="allowedModal" role="dialog" aria-modal="true" aria-label="Allowed and prohibited items">
+          <div class="sheet-card">
+            <div class="sheet-head">
+              <strong>What’s Allowed on Fauran</strong>
+              <button type="button" id="closeAllowedBtn" aria-label="Close">✕</button>
+            </div>
+            <div class="sheet-body">
+              <p><strong>✓ Allowed (up to 5 kg, fits in bike bag):</strong> Documents, passports, exam admit cards, medicines with Rx, keys, chargers, spectacles, small gifts.</p>
+              <p><strong>✕ Not Allowed:</strong> Cash, jewelry, alcohol, perishables, flammable items, or sealed unidentified packages exceeding ₹10,000 value.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-toast" id="phoneToast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

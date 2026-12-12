@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODD NINE — Precision Fit Sneakers &amp; Custom Lace Studio</title>
+  <meta
+    name="description"
+    content="ODD NINE builds precision-fitted streetwear sneakers with an A4 Smart Size Finder and live custom shoelace styling."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <div class="top-ticker">
+    <span>DROP 01 LIVE • FREE CUSTOM LACE PAIR ON EVERY ORDER • ZERO-RETURN PRECISION FIT</span>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="ODD NINE Home">
+        <span class="brand-mark" aria-hidden="true">09</span>
+        <span class="brand-name">ODD NINE<span>.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#catalog">Drops</a>
+        <a href="#lacelab">Lace Lab</a>
+        <a href="#sizefinder">A4 Size Finder</a>
+        <a href="#story">Brand Story</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="drop-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>ODD NINE // DROP 01 • CUSTOM LACES + A4 FIT SCAN</span>
+          </div>
+
+          <h1 class="hero-title">
+            Measured to your foot.<br />
+            <span>Laced to your vibe.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            No more guessing UK vs US charts or paying for return hassles. Scan
+            your foot on an A4 sheet for millimeter-accurate sizing and customize
+            your laces live before you cop.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Shop Drop 01</a>
+            <a href="#sizefinder" class="btn btn-secondary">Try A4 Size Finder</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <strong>±1.5mm</strong>
+              <span>A4 Scan Precision</span>
+            </div>
+            <div>
+              <strong>5+ Laces</strong>
+              <span>Live Swap Preview</span>
+            </div>
+            <div>
+              <strong>30-Day</strong>
+              <span>Wear &amp; Fit Guarantee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <img
+              src="assets/oddnine-hero.jpg"
+              alt="ODD NINE Aero-01 off-white and electric orange running sneaker"
+            />
+            <div class="hero-tag">
+              <div>
+                <strong>ODD NINE AERO-01</strong>
+                <span>Chalk / Charcoal / Volt Lace</span>
+              </div>
+              <span class="tag-price">₹4,299</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FILTERABLE CATALOG ================= -->
+    <section class="section section-white" id="catalog">
+      <div class="container">
+        <div class="catalog-head">
+          <div>
+            <span class="eyebrow">DROP 01 COLLECTION</span>
+            <h2>Engineered for Indian Streets &amp; Feet</h2>
+          </div>
+
+          <div class="cat-tabs" role="tablist" aria-label="Filter sneaker catalog">
+            <button type="button" class="cat-tab active" data-cat="all" role="tab" aria-selected="true">All Drops</button>
+            <button type="button" class="cat-tab" data-cat="running" role="tab" aria-selected="false">Running</button>
+            <button type="button" class="cat-tab" data-cat="casual" role="tab" aria-selected="false">Street Casual</button>
+            <button type="button" class="cat-tab" data-cat="custom" role="tab" aria-selected="false">Custom Lace</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE LACE & PRODUCT STUDIO ================= -->
+    <section class="section" id="lacelab">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SIGNATURE CUSTOMIZER</span>
+          <h2>The ODD NINE Lace Lab</h2>
+          <p>
+            Swap lace colors, textures, and inspection angles in real time, then
+            lock your exact fit before you cop.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Interactive Sneaker Preview Canvas -->
+          <div class="lab-stage">
+            <div class="stage-top">
+              <span class="stage-sku" id="labModelTag">ODD NINE AERO-01</span>
+              <div class="angle-tabs" role="group" aria-label="Sneaker angle views">
+                <button type="button" class="angle-btn active" data-angle="side">Side Profile</button>
+                <button type="button" class="angle-btn" data-angle="top">Top Lace View</button>
+                <button type="button" class="angle-btn" data-angle="heel">Heel Fit</button>
+              </div>
+            </div>
+
+            <div class="sneaker-canvas" id="sneakerCanvas">
+              <!-- Live Dynamic SVG Sneaker whose laces & aglets update instantaneously -->
+              <svg id="sneakerSvg" viewBox="0 0 560 320" role="img" aria-label="Interactive ODD NINE sneaker lace preview">
+                <!-- Shadow -->
+                <ellipse cx="280" cy="274" rx="195" ry="18" fill="rgba(20,20,22,0.11)" />
+
+                <!-- Side Profile View -->
+                <g id="viewSide">
+                  <!-- Midsole -->
+                  <path d="M84 228 Q160 242 290 240 L466 232 Q482 228 480 214 L468 202 L94 206 Q80 212 84 228 Z" fill="#FFFFFF" stroke="#141416" stroke-width="3" />
+                  <!-- Outsole Accent -->
+                  <path d="M86 229 Q170 245 295 243 L466 235 L468 242 L295 250 Q165 252 84 236 Z" fill="#141416" />
+                  <!-- Upper Body -->
+                  <path d="M96 206 Q90 162 122 132 L176 92 Q196 116 232 114 L322 146 Q398 158 462 184 Q478 192 470 205 Z" fill="#ECEAE4" stroke="#141416" stroke-width="3" />
+                  <!-- Heel Counter -->
+                  <path d="M96 206 Q90 162 122 132 L156 140 L166 205 Z" fill="#2A2B30" />
+                  <!-- Quarter Panel -->
+                  <path d="M210 154 L318 164 L296 204 L182 204 Z" fill="#DFDCD3" />
+                  <!-- Dynamic Shoelaces -->
+                  <g id="sideLaces" stroke="#FF4D00" stroke-width="7" stroke-linecap="round">
+                    <line x1="252" y1="126" x2="278" y2="142" />
+                    <line x1="278" y1="136" x2="306" y2="152" />
+                    <line x1="306" y1="146" x2="334" y2="162" />
+                    <line x1="334" y1="156" x2="362" y2="171" />
+                    <!-- Loose Lace Loop + Aglets -->
+                    <path d="M252 126 Q228 102 246 92 Q266 104 252 126" fill="none" stroke-width="5.5" />
+                    <path d="M252 126 Q276 98 286 112" fill="none" stroke-width="5.5" />
+                  </g>
+                  <!-- Aglet Tips -->
+                  <circle cx="287" cy="113" r="4" fill="#141416" />
+                </g>
+
+                <!-- Top Lace View (Hidden unless selected) -->
+                <g id="viewTop" style="display: none;">
+                  <rect x="195" y="42" width="170" height="232" rx="82" fill="#ECEAE4" stroke="#141416" stroke-width="3" />
+                  <rect x="225" y="70" width="110" height="145" rx="48" fill="#2A2B30" />
+                  <g id="topLaces" stroke="#FF4D00" stroke-width="7.5" stroke-linecap="round">
+                    <line x1="232" y1="95" x2="328" y2="112" />
+                    <line x1="328" y1="95" x2="232" y2="112" />
+                    <line x1="232" y1="124" x2="328" y2="141" />
+                    <line x1="328" y1="124" x2="232" y2="141" />
+                    <line x1="232" y1="153" x2="328" y2="170" />
+                    <line x1="328" y1="153" x2="232" y2="170" />
+                    <path d="M280 185 Q244 168 242 194 Q256 212 280 185" fill="none" stroke-width="5.5" />
+                    <path d="M280 185 Q316 168 318 194 Q304 212 280 185" fill="none" stroke-width="5.5" />
+                  </g>
+                </g>
+
+                <!-- Heel Fit View (Hidden unless selected) -->
+                <g id="viewHeel" style="display: none;">
+                  <path d="M205 244 L218 95 Q280 78 342 95 L355 244 Z" fill="#ECEAE4" stroke="#141416" stroke-width="3" />
+                  <path d="M214 205 L224 125 Q280 112 336 125 L346 205 Z" fill="#2A2B30" />
+                  <rect x="268" y="88" width="24" height="72" rx="12" fill="#FF4D00" id="heelPullTab" />
+                  <rect x="198" y="232" width="164" height="22" rx="8" fill="#FFFFFF" stroke="#141416" stroke-width="3" />
+                </g>
+              </svg>
+              <div class="canvas-caption" id="angleCaption">
+                Side Profile • 3D Knit Upper &amp; Dual-Density Cushioning
+              </div>
+            </div>
+          </div>
+
+          <!-- Customizer Controls -->
+          <div class="lab-controls">
+            <div class="lab-head">
+              <h3 id="labTitle">ODD NINE Aero-01</h3>
+              <span class="lab-price" id="labPrice">₹4,299</span>
+            </div>
+            <p class="lab-desc" id="labDesc">
+              Featherweight daily runner engineered with wider Indian forefoot room and quick-lock laces.
+            </p>
+
+            <div class="control-block">
+              <span class="ctrl-label">1. Lace Color: <strong id="laceColorName">Volt Orange</strong></span>
+              <div class="swatch-row" role="group" aria-label="Choose lace color">
+                <button type="button" class="swatch active" data-color="#FF4D00" data-name="Volt Orange" style="background:#FF4D00" aria-label="Volt Orange laces"></button>
+                <button type="button" class="swatch" data-color="#C8F135" data-name="Neon Lime" style="background:#C8F135" aria-label="Neon Lime laces"></button>
+                <button type="button" class="swatch" data-color="#141416" data-name="Obsidian Black" style="background:#141416" aria-label="Obsidian Black laces"></button>
+                <button type="button" class="swatch" data-color="#2563EB" data-name="Cobalt Blue" style="background:#2563EB" aria-label="Cobalt Blue laces"></button>
+                <button type="button" class="swatch swatch-white" data-color="#FFFFFF" data-name="Chalk White" style="background:#FFFFFF" aria-label="Chalk White laces"></button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="ctrl-label">2. Lace Texture</span>
+              <div class="pattern-row" role="group" aria-label="Choose lace pattern">
+                <button type="button" class="pat-btn active" data-pattern="Solid Flat">Solid Flat</button>
+                <button type="button" class="pat-btn" data-pattern="3M Reflective">3M Reflective</button>
+                <button type="button" class="pat-btn" data-pattern="Speckled Trail">Speckled Trail</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="size-head">
+                <span class="ctrl-label">3. Select Size (UK): <strong id="selectedSizeText">UK 8</strong></span>
+                <a href="#sizefinder" class="size-help-link">Not sure? Scan A4 →</a>
+              </div>
+              <div class="size-grid" id="sizePills">
+                <button type="button" class="size-pill" data-size="UK 6">UK 6</button>
+                <button type="button" class="size-pill" data-size="UK 7">UK 7</button>
+                <button type="button" class="size-pill active" data-size="UK 8">UK 8</button>
+                <button type="button" class="size-pill" data-size="UK 9">UK 9</button>
+                <button type="button" class="size-pill" data-size="UK 10">UK 10</button>
+                <button type="button" class="size-pill" data-size="UK 11">UK 11</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="addCustomToBagBtn">
+              Add Custom Pair to Bag — ₹4,299
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIGITAL A4 SMART SIZE FINDER ================= -->
+    <section class="section section-dark" id="sizefinder">
+      <div class="container sizefinder-grid">
+        <div class="scanner-box">
+          <div class="a4-sheet">
+            <div class="a4-corner">A4 SHEET GUIDE (29.7 cm)</div>
+            <div class="foot-outline" aria-hidden="true">
+              <div class="scan-laser" id="scanLaser"></div>
+              <span>PLACE HEEL AGAINST WALL</span>
+            </div>
+            <button type="button" class="btn btn-volt btn-sm" id="simulateScanBtn">
+              Run A4 Camera Scan Demo
+            </button>
+          </div>
+        </div>
+
+        <div class="calculator-box">
+          <span class="eyebrow">DIGITAL A4 FIT ENGINE</span>
+          <h2>Never Order the Wrong Size Again</h2>
+          <p>
+            Measure your foot on a standard A4 sheet (or run the simulated scan) to
+            get your exact ODD NINE UK, US &amp; EU fit recommendation.
+          </p>
+
+          <div class="slider-wrap">
+            <div class="slider-top">
+              <label for="footCmInput">Foot Length (Heel to Longest Toe)</label>
+              <strong id="footCmVal">26.2 cm</strong>
+            </div>
+            <input type="range" id="footCmInput" min="22.5" max="29.5" step="0.1" value="26.2" />
+          </div>
+
+          <div class="width-wrap">
+            <span class="ctrl-label">Foot Width Profile</span>
+            <div class="width-pills" role="group" aria-label="Select foot width">
+              <button type="button" class="width-btn" data-width="narrow">Narrow</button>
+              <button type="button" class="width-btn active" data-width="regular">Regular</button>
+              <button type="button" class="width-btn" data-width="wide">Wide Forefoot</button>
+            </div>
+          </div>
+
+          <div class="size-result-card">
+            <div>
+              <span>RECOMMENDED ODD NINE SIZE</span>
+              <strong id="recSizeBig">UK 8 • EU 42 • US 9</strong>
+              <em id="fitAdviceText">True to size fit with comfortable toe splay.</em>
+            </div>
+            <button type="button" class="btn btn-volt" id="applySizeBtn">Apply to Studio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRAND STORY ================= -->
+    <section class="section section-white" id="story">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img
+            src="assets/oddnine-lifestyle.jpg"
+            alt="Streetwear shot wearing ODD NINE sneakers with orange laces on concrete steps"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="story-copy">
+          <span class="eyebrow">THE ODD NINE STORY</span>
+          <h2>Why Returns Should Be Zero</h2>
+          <p>
+            35% of online sneaker orders in India are returned because UK/US size
+            charts vary wildly across brands—and Indian feet often need wider
+            toe boxes.
+          </p>
+          <p>
+            <strong>ODD NINE</strong> pairs custom-lasted silhouettes with an A4 paper
+            measurement engine and swappable statement laces, so your pair
+            fits out of the box and evolves with your outfit.
+          </p>
+
+          <div class="story-stats">
+            <div>
+              <strong>42+</strong>
+              <span>Custom Lace Colorways</span>
+            </div>
+            <div>
+              <strong>&lt; 3%</strong>
+              <span>Target Return Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> ODD NINE Footwear Studio. UI/UX &amp; Frontend Capstone Project.</p>
+      <p>Built with Semantic HTML5, Modern CSS &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your ODD NINE Bag</h2>
+      <button type="button" class="close-drawer" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-bar" id="shippingBar">
+      Add ₹2,999+ for Free Express Delivery
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-bag">Your bag is empty. Customize a pair in Lace Lab or pick from Drop 01!</p>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+        Express Checkout
+      </button>
+      <div class="checkout-msg" id="checkoutMsg" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

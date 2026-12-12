@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataIQ Workspace — Revenue &amp; Retention Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body-shell">
+  <div class="dash-layout">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-glyph" aria-hidden="true">◆</span>
+          <span>Strata<strong>IQ</strong></span>
+        </a>
+        <span class="env-pill">PROD</span>
+      </div>
+
+      <nav class="dash-nav" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="dash-link active" data-view="overview" role="tab" aria-selected="true">
+          <span>Overview</span>
+        </button>
+        <button type="button" class="dash-link" data-view="accounts" role="tab" aria-selected="false">
+          <span>Accounts</span>
+          <em class="nav-count" id="accountCountBadge">8</em>
+        </button>
+        <button type="button" class="dash-link" data-view="automations" role="tab" aria-selected="false">
+          <span>Playbooks</span>
+        </button>
+        <button type="button" class="dash-link" data-view="apikeys" role="tab" aria-selected="false">
+          <span>API &amp; Webhooks</span>
+        </button>
+      </nav>
+
+      <div class="dash-sidebar-foot">
+        <button type="button" class="cmd-trigger" id="openCmdBtn">
+          <span>Quick Jump</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <a href="index.html" class="back-site">← Back to Marketing Site</a>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="top-left">
+          <button type="button" class="mobile-dash-btn" id="mobileDashBtn" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h1 id="viewTitle">Revenue Overview</h1>
+            <span class="top-sub">Workspace: Acme SaaS Prod • Last synced 12s ago</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <div class="seg-control" role="group" aria-label="Timeframe">
+            <button type="button" class="tf-btn" data-tf="7d">7D</button>
+            <button type="button" class="tf-btn active" data-tf="30d">30D</button>
+            <button type="button" class="tf-btn" data-tf="90d">90D</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="dash-view active" id="view-overview">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span>Net MRR</span>
+            <strong id="kpiMrr">$142,800</strong>
+            <em class="up" id="kpiMrrDelta">+11.4% vs prior</em>
+          </article>
+          <article class="kpi-card">
+            <span>Net Revenue Retention</span>
+            <strong id="kpiNrr">124.8%</strong>
+            <em class="up">+4.2% expansion</em>
+          </article>
+          <article class="kpi-card">
+            <span>Logo Churn Rate</span>
+            <strong id="kpiChurn">2.1%</strong>
+            <em class="up">-0.9% improved</em>
+          </article>
+          <article class="kpi-card">
+            <span>At-Risk Accounts</span>
+            <strong id="kpiRisk">3</strong>
+            <em class="warn">$28,400 ARR exposed</em>
+          </article>
+        </div>
+
+        <div class="chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>MRR Movement &amp; Saved Revenue</h2>
+              <span id="chartSubtitle">Showing 30-day rolling cohort velocity</span>
+            </div>
+            <span class="legend-note"><i class="dot-blue"></i> Retained MRR &nbsp; <i class="dot-emerald"></i> Saved by Playbooks</span>
+          </div>
+          <div class="bar-chart" id="barChart" aria-label="Revenue trend chart"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ACCOUNTS TABLE -->
+      <section class="dash-view" id="view-accounts">
+        <div class="table-controls">
+          <input
+            type="search"
+            id="accountSearch"
+            placeholder="Search company or plan (e.g. FinPulse, Enterprise)..."
+            aria-label="Search accounts"
+          />
+          <select id="riskFilter" aria-label="Filter by health status">
+            <option value="all">All Health Tiers</option>
+            <option value="healthy">Healthy (75–100)</option>
+            <option value="watch">Watch (45–74)</option>
+            <option value="risk">At Risk (&lt; 45)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="accounts-table">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Plan</th>
+                <th>MRR</th>
+                <th>Health Score</th>
+                <th>Signal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="accountsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PLAYBOOKS / AUTOMATIONS -->
+      <section class="dash-view" id="view-automations">
+        <div class="playbooks-grid" id="playbooksGrid"></div>
+      </section>
+
+      <!-- VIEW 4: API & WEBHOOKS -->
+      <section class="dash-view" id="view-apikeys">
+        <div class="api-panel">
+          <h2>Production Ingestion Keys</h2>
+          <p>Use these keys to stream user telemetry and subscription webhooks into StrataIQ.</p>
+
+          <div class="key-row">
+            <div>
+              <strong>Live Secret Key</strong>
+              <code id="secretKeyText">sk_live_strata_94f8a2c1e07b4d31</code>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyKeyBtn">Copy Key</button>
+          </div>
+
+          <div class="key-row">
+            <div>
+              <strong>Webhook Endpoint</strong>
+              <code>https://ingest.strataiq.io/v4/events</code>
+            </div>
+            <span class="status-badge status-green">Active • 99.99%</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-backdrop hidden" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <span>Jump to Workspace View</span>
+        <button type="button" id="closeCmdBtn" aria-label="Close modal">Esc</button>
+      </div>
+      <div class="cmd-list">
+        <button type="button" class="cmd-item" data-jump="overview">Overview &amp; Revenue Chart</button>
+        <button type="button" class="cmd-item" data-jump="accounts">Search Customer Accounts</button>
+        <button type="button" class="cmd-item" data-jump="automations">Manage Churn Playbooks</button>
+        <button type="button" class="cmd-item" data-jump="apikeys">API Keys &amp; Webhooks</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

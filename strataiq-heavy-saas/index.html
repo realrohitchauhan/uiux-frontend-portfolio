@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataIQ — AI Revenue &amp; Retention Intelligence Platform</title>
+  <meta
+    name="description"
+    content="Predict customer churn before it happens, automate expansion playbooks, and unify SaaS revenue telemetry in real time."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="StrataIQ Home">
+        <span class="brand-glyph" aria-hidden="true">◆</span>
+        <span>Strata<strong>IQ</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#platform">Platform</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#developers">Developers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="app.html" class="nav-sandbox">Live Sandbox ↗</a>
+        <a href="#demo" class="nav-cta">Book Demo</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="enterprise-pill">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>ENTERPRISE TELEMETRY v4.2 • SOC2 TYPE II READY</span>
+          </div>
+
+          <h1 class="hero-title">
+            Stop guessing why<br />
+            revenue <span>churns.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            StrataIQ ingests product events, Stripe/Razorpay billing, and support
+            tickets to flag at-risk accounts 21 days early—and triggers automated
+            save playbooks.
+          </p>
+
+          <div class="hero-actions">
+            <a href="app.html" class="btn btn-primary">
+              Launch Interactive Dashboard →
+            </a>
+            <a href="#roi" class="btn btn-secondary">Calculate Saved ARR</a>
+          </div>
+
+          <div class="kpi-strip">
+            <div>
+              <strong>-38%</strong>
+              <span>Avg. Gross Churn</span>
+            </div>
+            <div>
+              <strong>14.2M</strong>
+              <span>Events / Min</span>
+            </div>
+            <div>
+              <strong>&lt; 45ms</strong>
+              <span>Query Latency</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Preview -->
+        <div class="telemetry-card">
+          <div class="tel-head">
+            <span>REAL-TIME RISK ENGINE</span>
+            <span class="badge-live">● STREAMING</span>
+          </div>
+
+          <div class="tel-metrics">
+            <div class="tel-box">
+              <span>Net Revenue Retention</span>
+              <strong>124.8%</strong>
+              <em class="up">+6.4% QoQ</em>
+            </div>
+            <div class="tel-box">
+              <span>At-Risk ARR Flagged</span>
+              <strong>$84,200</strong>
+              <em class="warn">7 Accounts</em>
+            </div>
+          </div>
+
+          <div class="signal-feed">
+            <div class="signal-row">
+              <div>
+                <strong>Acme Cloud Inc.</strong>
+                <span>Seat utilization dropped 42% in 7d</span>
+              </div>
+              <span class="risk-pill risk-high">Risk 89</span>
+            </div>
+            <div class="signal-row">
+              <div>
+                <strong>FinPulse Labs</strong>
+                <span>API quota hit 96% — upsell ready</span>
+              </div>
+              <span class="risk-pill risk-good">Expand</span>
+            </div>
+            <div class="signal-row">
+              <div>
+                <strong>Verge Logistics</strong>
+                <span>Save playbook sent via Slack</span>
+              </div>
+              <span class="risk-pill risk-mid">Saved</span>
+            </div>
+          </div>
+
+          <a href="app.html" class="tel-footer">
+            Open full multi-view SaaS workspace (`app.html`) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLATFORM ARCHITECTURE ================= -->
+    <section class="section section-alt" id="platform">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">MODULAR ARCHITECTURE</span>
+          <h2>One Data Layer From Product Events to CFO Reports</h2>
+          <p>Built for B2B SaaS teams scaling from $1M to $50M+ ARR without hiring a 10-person data team.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="chip">01 • PREDICTIVE SCORING</span>
+            <h3>Account Health Models Trained on Your Cohort</h3>
+            <p>
+              Combine feature adoption, seat velocity, NPS, and failed invoice signals
+              into one explainable 0–100 health score updated every 60 seconds.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <span class="chip chip-emerald">02 • PLAYBOOKS</span>
+            <h3>Automated Save &amp; Upsell Flows</h3>
+            <p>Trigger Slack alerts, founder emails, or custom discount offers automatically.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="chip">03 • BILLING SYNC</span>
+            <h3>Stripe, Chargebee &amp; Razorpay</h3>
+            <p>Zero-ETL reconciliation for MRR, expansion, contraction, and net churn.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="chip chip-emerald">04 • EXECUTIVE BI</span>
+            <h3>Board-Ready Cohort &amp; LTV Dashboards</h3>
+            <p>
+              Slice retention by acquisition channel, plan tier, or CSM owner with
+              instant CSV &amp; investor-deck exports.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE ROI CALCULATOR ================= -->
+    <section class="section" id="roi">
+      <div class="container roi-grid">
+        <div class="roi-controls">
+          <span class="eyebrow">INTERACTIVE ROI SIMULATOR</span>
+          <h2>See How Much ARR StrataIQ Saves Every Year</h2>
+          <p>Adjust your current SaaS metrics to estimate recoverable annual recurring revenue.</p>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="mrrInput">Current Monthly Recurring Revenue (MRR)</label>
+              <strong id="mrrValue">$50,000</strong>
+            </div>
+            <input type="range" id="mrrInput" min="10000" max="500000" step="5000" value="50000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="churnInput">Monthly Logo Churn Rate</label>
+              <strong id="churnValue">4.5%</strong>
+            </div>
+            <input type="range" id="churnInput" min="1" max="12" step="0.5" value="4.5" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="saveInput">Expected Churn Reduction (Avg. 35%)</label>
+              <strong id="saveValue">35%</strong>
+            </div>
+            <input type="range" id="saveInput" min="15" max="55" step="5" value="35" />
+          </div>
+        </div>
+
+        <div class="roi-output">
+          <span class="roi-label">PROJECTED ANNUAL RETAINED REVENUE</span>
+          <div class="roi-big" id="annualSaved">$94,500</div>
+          <p class="roi-sub">Equivalent to <strong id="monthlySaved">$7,875/mo</strong> in protected MRR</p>
+
+          <div class="roi-breakdown">
+            <div>
+              <span>Annualized Revenue Base</span>
+              <strong id="annualBase">$600,000</strong>
+            </div>
+            <div>
+              <span>Estimated Payback Period</span>
+              <strong>&lt; 19 Days</strong>
+            </div>
+          </div>
+
+          <a href="app.html" class="btn btn-primary btn-full">Explore Live Data in Sandbox →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEVELOPER API SWITCHER ================= -->
+    <section class="section section-alt" id="developers">
+      <div class="container dev-grid">
+        <div class="dev-copy">
+          <span class="eyebrow">DEVELOPER FIRST</span>
+          <h2>Ship Event Tracking in 5 Lines of Code</h2>
+          <p>
+            Drop in our lightweight SDK or stream webhook events from your backend.
+            Full TypeScript types, idempotency keys, and replay queues included.
+          </p>
+          <ul class="dev-bullets">
+            <li>99.99% ingestion uptime SLA</li>
+            <li>Native Segment, PostHog &amp; Snowflake sync</li>
+            <li>PII field-level hashing before storage</li>
+          </ul>
+        </div>
+
+        <div class="code-window">
+          <div class="code-tabs" role="tablist" aria-label="SDK Language">
+            <button type="button" class="code-tab active" data-lang="node" role="tab" aria-selected="true">Node.js</button>
+            <button type="button" class="code-tab" data-lang="python" role="tab" aria-selected="false">Python</button>
+            <button type="button" class="code-tab" data-lang="curl" role="tab" aria-selected="false">cURL</button>
+          </div>
+          <pre class="code-pre"><code id="codeDisplay"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ENTERPRISE PRICING ================= -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="pricing-head">
+          <div>
+            <span class="eyebrow">TRANSPARENT LICENSING</span>
+            <h2>Built to Scale With Your Event Volume</h2>
+          </div>
+
+          <div class="toggles-wrap">
+            <div class="seg-control" role="group" aria-label="Billing frequency">
+              <button type="button" class="seg-btn active" data-cycle="monthly">Monthly</button>
+              <button type="button" class="seg-btn" data-cycle="annual">Annual (-25%)</button>
+            </div>
+            <div class="seg-control" role="group" aria-label="Currency">
+              <button type="button" class="curr-btn active" data-curr="usd">USD $</button>
+              <button type="button" class="curr-btn" data-curr="inr">INR ₹</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <span class="tier">GROWTH</span>
+              <div class="price-num" data-usd-m="$149" data-usd-a="$112" data-inr-m="₹12,499" data-inr-a="₹9,399">$149</div>
+              <span class="period">per month • up to 250k events</span>
+              <ul class="tier-list">
+                <li>Up to 500 tracked B2B accounts</li>
+                <li>Stripe / Razorpay billing sync</li>
+                <li>3 automated Slack playbooks</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-outline js-pick-tier" data-tier="Growth">Start 14-Day Trial</a>
+          </article>
+
+          <article class="price-card price-featured">
+            <div class="pop-tag">MOST DEPLOYED</div>
+            <div>
+              <span class="tier">SCALE</span>
+              <div class="price-num" data-usd-m="$399" data-usd-a="$299" data-inr-m="₹32,999" data-inr-a="₹24,799">$399</div>
+              <span class="period">per month • up to 2.5M events</span>
+              <ul class="tier-list">
+                <li>Unlimited accounts &amp; custom cohorts</li>
+                <li>AI churn prediction + score explanations</li>
+                <li>Unlimited save &amp; upsell playbooks</li>
+                <li>CSV / Snowflake warehouse export</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-primary btn-full js-pick-tier" data-tier="Scale">Book Scale Demo</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <span class="tier">ENTERPRISE</span>
+              <div class="price-num" data-usd-m="Custom" data-usd-a="Custom" data-inr-m="Custom" data-inr-a="Custom">Custom</div>
+              <span class="period">volume SLA • dedicated VPC</span>
+              <ul class="tier-list">
+                <li>SAML SSO &amp; role-based audit logs</li>
+                <li>Dedicated solutions architect</li>
+                <li>Custom ML weights &amp; 99.99% SLA</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-outline js-pick-tier" data-tier="Enterprise">Talk to Architecture</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO REQUEST ================= -->
+    <section class="section section-alt" id="demo">
+      <div class="container demo-box">
+        <div>
+          <span class="eyebrow">GET STARTED</span>
+          <h2>Request a Guided Architecture Demo</h2>
+          <p>Or jump straight into the live interactive dashboard sandbox with sample SaaS data.</p>
+          <a href="app.html" class="btn btn-secondary">Open Live Sandbox (`app.html`) →</a>
+        </div>
+
+        <form id="demoForm" class="demo-form" novalidate>
+          <input type="text" id="leadName" placeholder="Full Name" aria-label="Full Name" required />
+          <input type="email" id="leadEmail" placeholder="Work Email (e.g. alex@company.io)" aria-label="Work Email" required />
+          <select id="tierSelect" aria-label="Plan Interest">
+            <option value="Scale">Scale Plan</option>
+            <option value="Growth">Growth Plan</option>
+            <option value="Enterprise">Enterprise VPC</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-full">Request Guided Demo</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> StrataIQ Technologies. Enterprise SaaS demo suite.</p>
+      <p><a href="app.html" style="color: #60a5fa;">Launch App Sandbox →</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

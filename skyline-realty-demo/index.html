@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Residences — Luxury 2, 3 &amp; 4 BHK Sea-View Homes</title>
+  <meta
+    name="description"
+    content="RERA-registered luxury residential towers with infinity sky deck, private club, and flexible payment plans. Download brochure or book a private site visit."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Skyline Residences Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text" data-config="projectBrandHTML">SKYLINE <span>RESIDENCES</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#configurations">Residences</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+        <a href="#contact" class="nav-cta">Book Site Visit</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img
+          src="assets/realestate-hero.jpg"
+          alt="Luxury Skyline Residences high-rise tower at dusk"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="rera-pill">
+          <span data-config="reraBadge">MAHARERA REG: P51900048210 • NEW TOWER LAUNCH</span>
+        </div>
+
+        <h1 class="hero-title">
+          Elevated Living.<br />
+          <span>Timeless Views.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Spacious Vastu-compliant 2, 3 &amp; 4 BHK residences with wrap-around
+          decks in <strong data-config="cityArea">Worli Sea Face, Mumbai</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Download Brochure &amp; Floor Plans</a>
+          <a href="#" class="btn btn-glass js-whatsapp-link" target="_blank" rel="noopener noreferrer">
+            WhatsApp Sales Desk
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div>
+            <strong>₹2.45 Cr*</strong>
+            <span>Starting Price</span>
+          </div>
+          <div>
+            <strong>1,080 – 2,650</strong>
+            <span>Sq. Ft. Carpet Area</span>
+          </div>
+          <div>
+            <strong>35+</strong>
+            <span>Resort Amenities</span>
+          </div>
+          <div>
+            <strong>Dec 2027</strong>
+            <span>Target Possession</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UNIT CONFIGURATIONS ================= -->
+    <section class="section" id="configurations">
+      <div class="container">
+        <div class="config-header">
+          <div>
+            <span class="eyebrow">FLOOR PLANS &amp; PRICING</span>
+            <h2>Curated Residence Configurations</h2>
+          </div>
+
+          <div class="unit-tabs" role="tablist" aria-label="Filter residence types">
+            <button type="button" class="unit-tab active" data-type="all" role="tab" aria-selected="true">All Units</button>
+            <button type="button" class="unit-tab" data-type="2bhk" role="tab" aria-selected="false">2 BHK</button>
+            <button type="button" class="unit-tab" data-type="3bhk" role="tab" aria-selected="false">3 BHK</button>
+            <button type="button" class="unit-tab" data-type="penthouse" role="tab" aria-selected="false">4 BHK Sky Villa</button>
+          </div>
+        </div>
+
+        <div class="units-grid">
+          <article class="unit-card" data-type="2bhk">
+            <span class="unit-badge">EAST-WEST VASTU</span>
+            <h3>2 BHK Luxe Suite</h3>
+            <div class="unit-price">₹2.45 Cr* <span>All Inclusive</span></div>
+            <ul class="unit-specs">
+              <li>Carpet Area: 1,080 Sq. Ft.</li>
+              <li>Private Sundeck Balcony</li>
+              <li>1 Covered Podium Parking</li>
+            </ul>
+            <button type="button" class="btn btn-outline js-request-unit" data-unit="2 BHK Luxe Suite (₹2.45 Cr*)">
+              Get 2 BHK Floor Plan
+            </button>
+          </article>
+
+          <article class="unit-card unit-featured" data-type="3bhk">
+            <span class="unit-badge badge-gold">MOST INQUIRED</span>
+            <h3>3 BHK Corner Residence</h3>
+            <div class="unit-price">₹3.65 Cr* <span>All Inclusive</span></div>
+            <ul class="unit-specs">
+              <li>Carpet Area: 1,540 Sq. Ft.</li>
+              <li>270° Sea &amp; Skyline Deck</li>
+              <li>2 Covered Podium Parkings</li>
+            </ul>
+            <button type="button" class="btn btn-gold btn-full js-request-unit" data-unit="3 BHK Corner Residence (₹3.65 Cr*)">
+              Get 3 BHK Floor Plan
+            </button>
+          </article>
+
+          <article class="unit-card" data-type="penthouse">
+            <span class="unit-badge">LIMITED 6 UNITS</span>
+            <h3>4 BHK Sky Villa</h3>
+            <div class="unit-price">₹6.20 Cr* <span>All Inclusive</span></div>
+            <ul class="unit-specs">
+              <li>Carpet Area: 2,650 Sq. Ft.</li>
+              <li>Private Lift Lobby + Study</li>
+              <li>3 Reserved EV Parkings</li>
+            </ul>
+            <button type="button" class="btn btn-outline js-request-unit" data-unit="4 BHK Sky Villa (₹6.20 Cr*)">
+              Request Private Preview
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AMENITIES & SHOW FLAT ================= -->
+    <section class="section section-tint" id="amenities">
+      <div class="container split-layout">
+        <div class="showflat-media">
+          <img
+            src="assets/realestate-interior.jpg"
+            alt="Luxury marble apartment living room at Skyline Residences"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="amenities-copy">
+          <span class="eyebrow">LIFESTYLE CLUB</span>
+          <h2>40,000 Sq. Ft. Podium &amp; Rooftop Club</h2>
+          <p>
+            Thoughtfully designed by award-winning landscape architects so every
+            evening feels like a private five-star retreat.
+          </p>
+
+          <div class="amenity-grid">
+            <div class="amenity-box">
+              <strong>Infinity Sky Pool</strong>
+              <span>Heated deck on the 42nd floor</span>
+            </div>
+            <div class="amenity-box">
+              <strong>Private Fitness &amp; Yoga</strong>
+              <span>Technogym studio &amp; steam rooms</span>
+            </div>
+            <div class="amenity-box">
+              <strong>Co-Working Business Lounge</strong>
+              <span>Soundproof pods &amp; boardroom</span>
+            </div>
+            <div class="amenity-box">
+              <strong>EV Charging &amp; 3-Tier Security</strong>
+              <span>Biometric access &amp; 24/7 concierge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOCATION ADVANTAGE ================= -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CONNECTIVITY</span>
+          <h2>Minutes From Everything That Matters</h2>
+        </div>
+
+        <div class="loc-grid">
+          <div class="loc-card">
+            <strong>4 Mins</strong>
+            <span>Coastal Road &amp; Sea Link</span>
+          </div>
+          <div class="loc-card">
+            <strong>6 Mins</strong>
+            <span>Upcoming Metro Station</span>
+          </div>
+          <div class="loc-card">
+            <strong>10 Mins</strong>
+            <span>Lower Parel Business Hub</span>
+          </div>
+          <div class="loc-card">
+            <strong>12 Mins</strong>
+            <span>Top International Schools</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SITE VISIT & BROCHURE FORM ================= -->
+    <section class="section section-tint" id="contact">
+      <div class="container contact-grid">
+        <div class="card form-card">
+          <span class="eyebrow">SCHEDULE A PRIVATE TOUR</span>
+          <h2>Book a Show-Flat Visit</h2>
+          <p>
+            Receive the official e-brochure, floor plans, and zero-floor-rise launch
+            payment sheet instantly.
+          </p>
+
+          <form id="visitForm" class="visit-form" novalidate>
+            <div class="form-group">
+              <label for="buyerName">Full Name</label>
+              <input type="text" id="buyerName" placeholder="e.g. Vikramaditya Singh" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="buyerPhone">Phone / WhatsApp</label>
+                <input type="tel" id="buyerPhone" placeholder="e.g. 9876543210" required />
+              </div>
+
+              <div class="form-group">
+                <label for="visitDay">Preferred Visit</label>
+                <select id="visitDay">
+                  <option value="This Weekend (Sat / Sun)">This Weekend (Sat / Sun)</option>
+                  <option value="Weekday Morning">Weekday Morning</option>
+                  <option value="Weekday Evening">Weekday Evening</option>
+                  <option value="Virtual Video Tour">Virtual Video Tour</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="unitSelect">Interested Configuration</label>
+              <select id="unitSelect">
+                <option value="2 BHK Luxe Suite (₹2.45 Cr*)">2 BHK Luxe Suite (₹2.45 Cr*)</option>
+                <option value="3 BHK Corner Residence (₹3.65 Cr*)">3 BHK Corner Residence (₹3.65 Cr*)</option>
+                <option value="4 BHK Sky Villa (₹6.20 Cr*)">4 BHK Sky Villa (₹6.20 Cr*)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full" id="submitBtn">
+              Request Brochure &amp; Book Visit
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="card info-card">
+          <span class="eyebrow">EXPERIENCE GALLERY</span>
+          <h3 data-config="projectNamePlain">Skyline Residences</h3>
+
+          <div class="info-list">
+            <div class="info-row">
+              <strong>Sales Lounge</strong>
+              <span data-config="address">Plot 18, Worli Sea Face Road, Mumbai 400018</span>
+            </div>
+            <div class="info-row">
+              <strong>Visiting Hours</strong>
+              <span data-config="timings">Open All Days: 10:00 AM – 7:30 PM</span>
+            </div>
+            <div class="info-row">
+              <strong>Direct Advisor</strong>
+              <a href="tel:+919876543210" data-config="phoneLink">+91 98765 43210</a>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <div class="map-pin" aria-hidden="true">📍</div>
+            <p data-config="mapLabel">5 mins from Worli Sea Link</p>
+            <a
+              href="https://maps.google.com/?q=Worli+Sea+Face+Mumbai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dark btn-sm"
+              data-config="mapsUrl"
+            >
+              Open Experience Center Map
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> <span data-config="projectNamePlain">Skyline Residences</span>. Representative demo website for real estate launches.</p>
+      <p>*Prices indicative for sample layout.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float js-whatsapp-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Sales Desk">
+    <span>Get Brochure on WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

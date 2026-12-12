@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFlow — Client Operations &amp; Project Portal SaaS</title>
+  <meta
+    name="description"
+    content="Replace scattered spreadsheets and endless WhatsApp threads with one clean workspace for tasks, client approvals, and invoices."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="radial-glow" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="PulseFlow Home">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <span>PulseFlow</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#product">Product</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#trial" class="nav-cta">Start Free Trial</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO & INTERACTIVE APP MOCKUP ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-center">
+        <div class="launch-pill">
+          <span class="pill-tag">NEW 2.4</span>
+          <span>Automated WhatsApp &amp; Slack client updates are live →</span>
+        </div>
+
+        <h1 class="hero-title">
+          Ship client projects <span>3x faster</span><br />
+          without messy spreadsheets.
+        </h1>
+
+        <p class="hero-subtitle">
+          PulseFlow gives agencies, product studios, and SaaS teams one shared
+          workspace for milestones, design approvals, and instant invoicing.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#trial" class="btn btn-primary">Start 14-Day Free Trial</a>
+          <a href="#product" class="btn btn-secondary">Try Interactive Preview</a>
+        </div>
+
+        <p class="hero-note">No credit card required • Setup in under 2 minutes</p>
+      </div>
+
+      <!-- Interactive SaaS Product Window -->
+      <div class="container" id="product">
+        <div class="app-shell" aria-label="Interactive PulseFlow workspace preview">
+          <div class="app-topbar">
+            <div class="win-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="win-title">app.pulseflow.io / workspace / acme-redesign</span>
+            <span class="win-status">● Synced</span>
+          </div>
+
+          <div class="app-body">
+            <aside class="app-sidebar" role="tablist" aria-label="Workspace views">
+              <button type="button" class="side-tab active" data-view="overview" role="tab" aria-selected="true">
+                Overview
+              </button>
+              <button type="button" class="side-tab" data-view="tasks" role="tab" aria-selected="false">
+                Deliverables
+              </button>
+              <button type="button" class="side-tab" data-view="invoices" role="tab" aria-selected="false">
+                Invoices
+              </button>
+            </aside>
+
+            <div class="app-main">
+              <!-- Overview View -->
+              <div class="app-view active" id="view-overview">
+                <div class="view-head">
+                  <div>
+                    <h3>Q4 SaaS Website Launch</h3>
+                    <span>Client: NovaPay • Due in 4 days</span>
+                  </div>
+                  <span class="status-badge status-green">On Track • 85%</span>
+                </div>
+                <div class="mini-cards">
+                  <div class="mini-stat">
+                    <span>Approved Screens</span>
+                    <strong>12 / 14</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span>Avg. Review Time</span>
+                    <strong>3.2 hrs</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span>Milestone Paid</span>
+                    <strong>₹65,000</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deliverables View -->
+              <div class="app-view" id="view-tasks">
+                <div class="view-head">
+                  <div>
+                    <h3>Active Sprint Deliverables</h3>
+                    <span>Click-to-approve client signoff</span>
+                  </div>
+                  <span class="status-badge status-violet">3 Pending</span>
+                </div>
+                <ul class="task-list">
+                  <li><span>✓ Hero &amp; Pricing Figma Prototype</span><em>Approved</em></li>
+                  <li><span>✓ Responsive Mobile Breakpoints</span><em>Approved</em></li>
+                  <li><span>◔ Production Deployment &amp; DNS</span><em>In Review</em></li>
+                </ul>
+              </div>
+
+              <!-- Invoices View -->
+              <div class="app-view" id="view-invoices">
+                <div class="view-head">
+                  <div>
+                    <h3>Automated Milestone Billing</h3>
+                    <span>UPI, Cards &amp; International Stripe</span>
+                  </div>
+                  <span class="status-badge status-green">Auto-Reminders On</span>
+                </div>
+                <ul class="task-list">
+                  <li><span>INV-104 • 50% Kickoff Deposit</span><em>Paid • ₹32,500</em></li>
+                  <li><span>INV-109 • Final Handover Balance</span><em>Due Dec 15 • ₹32,500</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUSTED TEAMS ================= -->
+    <section class="logos-bar" aria-label="Trusted teams">
+      <div class="container logos-inner">
+        <span>TRUSTED BY 1,200+ FAST-MOVING TEAMS</span>
+        <div class="logo-row">
+          <strong>Kinetix.io</strong>
+          <strong>MintStack</strong>
+          <strong>Northstar Labs</strong>
+          <strong>CraftedUI</strong>
+          <strong>VeloxPay</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">BUILT FOR SPEED</span>
+          <h2>Everything Your Ops Stack Was Missing</h2>
+          <p>Stop chasing feedback across 5 different tools. Keep clients aligned from kickoff to final payment.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card feat-span">
+            <span class="feat-tag">CLIENT PORTAL</span>
+            <h3>Zero-Login Magic Links for Clients</h3>
+            <p>
+              Clients hate remembering passwords. Send one branded link where they
+              can review mockups, leave pinned comments, and sign off in one click.
+            </p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-tag">AUTOMATION</span>
+            <h3>Auto-Nudge Overdue Reviews</h3>
+            <p>Gentle WhatsApp &amp; email reminders trigger automatically if a task waits 48 hours.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-tag">BILLING</span>
+            <h3>Milestone-Locked Handovers</h3>
+            <p>Release final source files automatically the moment the closing invoice clears.</p>
+          </article>
+
+          <article class="feat-card feat-span">
+            <span class="feat-tag">ANALYTICS</span>
+            <h3>Real-Time Team Profitability</h3>
+            <p>
+              Track revision rounds and hours spent per client so scope creep never
+              eats into your margins again.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING WITH MONTHLY / ANNUAL TOGGLE ================= -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="pricing-header">
+          <div>
+            <span class="eyebrow">SIMPLE SAAS PRICING</span>
+            <h2>Start Free. Scale With Your Team.</h2>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing cycle">
+            <button type="button" class="bill-btn active" data-cycle="monthly">Monthly</button>
+            <button type="button" class="bill-btn" data-cycle="annual">
+              Annual <span>Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <span class="plan-tier">SOLO FREELANCER</span>
+              <div class="plan-amount" data-monthly="$0" data-annual="$0">$0</div>
+              <span class="plan-period">free forever • up to 2 active clients</span>
+              <ul class="plan-list">
+                <li>Branded client magic links</li>
+                <li>Task checklists &amp; file sharing</li>
+                <li>Email status notifications</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-outline js-select-saas" data-plan="Solo Freelancer ($0)">
+              Get Started Free
+            </a>
+          </article>
+
+          <article class="price-card price-popular">
+            <div class="pop-badge">MOST POPULAR</div>
+            <div>
+              <span class="plan-tier">PRO STUDIO</span>
+              <div class="plan-amount" data-monthly="$29" data-annual="$23">$29</div>
+              <span class="plan-period">per month • unlimited clients</span>
+              <ul class="plan-list">
+                <li>Custom domain portal (portal.yourstudio.com)</li>
+                <li>WhatsApp &amp; Slack instant webhooks</li>
+                <li>Milestone-locked invoice handovers</li>
+                <li>Priority live chat support</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-primary btn-full js-select-saas" data-plan="Pro Studio">
+              Start 14-Day Pro Trial
+            </a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <span class="plan-tier">SCALE AGENCY</span>
+              <div class="plan-amount" data-monthly="$79" data-annual="$63">$79</div>
+              <span class="plan-period">per month • up to 15 team seats</span>
+              <ul class="plan-list">
+                <li>Everything in Pro Studio</li>
+                <li>Role permissions &amp; margin analytics</li>
+                <li>API access &amp; Zapier / n8n connectors</li>
+                <li>Dedicated onboarding specialist</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-outline js-select-saas" data-plan="Scale Agency">
+              Book Team Demo
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FREE TRIAL CTA ================= -->
+    <section class="section" id="trial">
+      <div class="container">
+        <div class="cta-box">
+          <span class="eyebrow">READY IN 2 MINUTES</span>
+          <h2>Launch Your Branded Client Portal Today</h2>
+          <p>Enter your work email to spin up a free 14-day PulseFlow workspace.</p>
+
+          <form id="trialForm" class="trial-inline" novalidate>
+            <input
+              type="email"
+              id="workEmail"
+              placeholder="you@yourstudio.com"
+              aria-label="Work email address"
+              required
+            />
+            <select id="planSelect" aria-label="Selected plan">
+              <option value="Pro Studio">Pro Studio (14-Day Trial)</option>
+              <option value="Solo Freelancer ($0)">Solo Freelancer ($0)</option>
+              <option value="Scale Agency">Scale Agency</option>
+            </select>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Create Workspace</button>
+          </form>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> PulseFlow Inc. B2B SaaS demo landing page.</p>
+      <p>Built with pure HTML, CSS &amp; vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

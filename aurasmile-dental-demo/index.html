@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraSmile Dental Studio — Modern Pain-Free Dentistry</title>
+  <meta
+    name="description"
+    content="Modern, pain-free dental studio offering invisible aligners, laser whitening, and transparent ₹ pricing. Book your consultation in 30 seconds."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="AuraSmile Dental Studio Home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text" data-config="clinicBrandHTML">AuraSmile <span>Studio</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#treatments">Treatments</a>
+        <a href="#clinic">The Studio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Stories</a>
+        <a href="#contact" class="nav-cta">Book Visit</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-config="ratingBadge">4.9★ on Google • 1,400+ Happy Smiles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Dental care that<br />
+            actually <span>feels good.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Say goodbye to scary waiting rooms and surprise bills. Visit our
+            calm, modern clinic in <strong data-config="cityArea">Bandra West, Mumbai</strong>
+            for invisible aligners, laser whitening, and zero-pain checkups.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Book ₹299 Consultation
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#" class="btn btn-secondary js-whatsapp-link" target="_blank" rel="noopener noreferrer">
+              WhatsApp Clinic
+            </a>
+          </div>
+
+          <div class="trust-pills" aria-label="Clinic Guarantees">
+            <span>✓ Upfront ₹ Estimates</span>
+            <span>✓ Same-Day Appointments</span>
+            <span>✓ 100% Digital X-Rays</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="assets/dental-hero.jpg"
+              alt="Smiling young woman inside AuraSmile modern dental studio"
+            />
+            <div class="floating-slot">
+              <div class="slot-icon" aria-hidden="true">🗓️</div>
+              <div>
+                <strong>Next Open Slot</strong>
+                <span data-config="nextSlot">Today • 5:30 PM &amp; 7:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENTO TREATMENTS ================= -->
+    <section class="section" id="treatments">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">WHAT WE DO BEST</span>
+          <h2>Modern Treatments, Built Around Comfort</h2>
+          <p>
+            From quick coffee-stain cleanups to full clear aligner plans—designed for
+            busy students, creators, and working professionals.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-featured">
+            <div class="tag-chip tag-mint">GEN-Z FAVORITE</div>
+            <h3>Invisible Clear Aligners</h3>
+            <p>
+              Straighten your teeth discreetly without metal wires. Includes a 3D
+              digital smile preview before you commit, with easy monthly EMI options.
+            </p>
+            <div class="bento-footer">
+              <span>3D Scan • Custom Trays</span>
+              <button type="button" class="text-btn js-select-treatment" data-treatment="Clear Aligner Assessment (₹499)">
+                Book Scan →
+              </button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="tag-chip tag-coral">45-MIN GLOW</div>
+            <h3>Laser Teeth Whitening</h3>
+            <p>
+              Up to 4 shades brighter in a single lunch-break session with
+              sensitivity-free desensitizing gel.
+            </p>
+            <div class="bento-footer">
+              <span>Instant Results</span>
+              <button type="button" class="text-btn js-select-treatment" data-treatment="Laser Teeth Whitening (₹4,999)">
+                Reserve →
+              </button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="tag-chip">ZERO-PAIN TECH</div>
+            <h3>Single-Sitting Root Canal</h3>
+            <p>
+              Precision rotary endodontics with topical numbing gel so you barely
+              feel a pinch.
+            </p>
+            <div class="bento-footer">
+              <span>1 Visit Completion</span>
+              <button type="button" class="text-btn js-select-treatment" data-treatment="Consultation & Digital X-Ray (₹299)">
+                Check Slot →
+              </button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="tag-chip">PREVENTIVE</div>
+            <h3>Ultrasonic Scaling &amp; Polish</h3>
+            <p>
+              Remove plaque, tartar, and tea/coffee stains gently in 30 minutes
+              with fresh breath polish.
+            </p>
+            <div class="bento-footer">
+              <span>Starts at ₹799</span>
+              <button type="button" class="text-btn js-select-treatment" data-treatment="Checkup + Scaling & Polish (₹799)">
+                Book ₹799 →
+              </button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="tag-chip">AESTHETICS</div>
+            <h3>Porcelain Veneers &amp; Bonding</h3>
+            <p>
+              Fix chipped edges or small gaps naturally with ultra-thin, custom
+              shade-matched ceramics.
+            </p>
+            <div class="bento-footer">
+              <span>Natural Finish</span>
+              <button type="button" class="text-btn js-select-treatment" data-treatment="Smile Design / Veneers Consult">
+                Explore →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO & DOCTOR ================= -->
+    <section class="section section-tint" id="clinic">
+      <div class="container split-layout">
+        <div class="studio-media">
+          <img
+            src="assets/dental-clinic.jpg"
+            alt="Modern boutique dental consultation suite with dentist and patient"
+            loading="lazy"
+          />
+          <div class="doctor-card">
+            <div class="doc-avatar" aria-hidden="true">MN</div>
+            <div>
+              <strong data-config="doctorName">Dr. Meera Nair (MDS)</strong>
+              <span data-config="doctorBio">Lead Aesthetic Dentist • 10+ Yrs Exp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-copy">
+          <span class="eyebrow">THE STUDIO DIFFERENCE</span>
+          <h2>Calm Vibes, Strict Hygiene, Zero Jargon</h2>
+          <p>
+            We built <span data-config="clinicShortName">AuraSmile</span> for people
+            who usually put off dentist visits. Listen to your own playlist, see
+            your X-rays on screen, and approve every rupee before treatment starts.
+          </p>
+
+          <ul class="check-grid">
+            <li>
+              <span class="check-pill" aria-hidden="true">✓</span>
+              <div>
+                <strong>7-Step Class-B Autoclave Sterilization</strong>
+                <span>Sealed instrument pouches opened right in front of you.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-pill" aria-hidden="true">✓</span>
+              <div>
+                <strong>Numbed Before Every Procedure</strong>
+                <span>Extra-gentle topical gel before any local anesthetic.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-pill" aria-hidden="true">✓</span>
+              <div>
+                <strong>WhatsApp Care &amp; Follow-Ups</strong>
+                <span>Direct line to our clinic coordinator—no call-center holds.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRANSPARENT PRICING ================= -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">TRANSPARENT PACKAGES</span>
+          <h2>Know What You Pay Before You Sit Down</h2>
+          <p>
+            No surprise add-ons at checkout. Pick a starter package or book a
+            quick ₹299 consultation first.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <span class="plan-label">ESSENTIAL CARE</span>
+              <div class="price-value">₹799 <span>/ visit</span></div>
+              <p class="price-desc">Best for your 6-month routine refresh and stain removal.</p>
+              <ul class="price-list">
+                <li>Full dentist oral checkup</li>
+                <li>Ultrasonic scaling &amp; tartar cleanup</li>
+                <li>Enamel stain polishing</li>
+                <li>Personalized brushing &amp; care guide</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline js-select-treatment"
+              data-treatment="Checkup + Scaling & Polish (₹799)"
+            >
+              Book ₹799 Cleanup
+            </button>
+          </article>
+
+          <article class="price-card price-popular">
+            <div class="popular-pill">MOST BOOKED</div>
+            <div>
+              <span class="plan-label">GLOW SMILE WHITENING</span>
+              <div class="price-value">₹4,999 <span>/ session</span></div>
+              <p class="price-desc">Photo-ready bright smile in 45 minutes before events or interviews.</p>
+              <ul class="price-list">
+                <li>Pre-whitening ultrasonic polish</li>
+                <li>LED-activated whitening gel (3 cycles)</li>
+                <li>Sensitivity-shield mineral serum</li>
+                <li>Shade comparison before &amp; after</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary js-select-treatment"
+              data-treatment="Laser Teeth Whitening (₹4,999)"
+            >
+              Reserve Whitening Slot
+            </button>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <span class="plan-label">ALIGNER 3D SCAN</span>
+              <div class="price-value">₹499 <span>/ redeemable</span></div>
+              <p class="price-desc">100% adjusted toward your clear aligner plan if you start.</p>
+              <ul class="price-list">
+                <li>Digital 3D intraoral smile scan</li>
+                <li>Before/after simulation preview</li>
+                <li>Timeline &amp; EMI breakdown</li>
+                <li>MDS orthodontist review</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline js-select-treatment"
+              data-treatment="Clear Aligner Assessment (₹499)"
+            >
+              Book 3D Scan
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section section-tint" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PATIENT STORIES</span>
+          <h2>Why People Actually Look Forward to Visits</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>
+              “Literally feels more like a skincare studio than a dentist. Got my
+              scaling and whitening done before my sister’s wedding—zero sensitivity!”
+            </p>
+            <div class="reviewer">
+              <div class="rev-avatar" aria-hidden="true">RK</div>
+              <div>
+                <strong>Rhea Kapoor</strong>
+                <span>Brand Strategist • Whitening</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>
+              “Was terrified of getting a root canal, but Dr. Meera explained every
+              step and finished it in one painless sitting. Pricing matched the exact
+              WhatsApp quote.”
+            </p>
+            <div class="reviewer">
+              <div class="rev-avatar" aria-hidden="true">AD</div>
+              <div>
+                <strong>Arjun Deshmukh</strong>
+                <span>Product Manager • Painless RCT</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>
+              “Loved seeing my 3D aligner simulation on day one. I’m on tray 8 now
+              and my lower crowding is already visibly straighter.”
+            </p>
+            <div class="reviewer">
+              <div class="rev-avatar" aria-hidden="true">NS</div>
+              <div>
+                <strong>Nikhil Sen</strong>
+                <span>UI Designer • Clear Aligners</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING & LOCATION ================= -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="form-card">
+          <span class="eyebrow">30-SECOND BOOKING</span>
+          <h2>Book Your Visit</h2>
+          <p>
+            Pick a slot below—our front desk confirms on WhatsApp within 10 minutes.
+          </p>
+
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-group">
+              <label for="patientName">Your Name</label>
+              <input
+                type="text"
+                id="patientName"
+                name="name"
+                placeholder="e.g. Kabir Mehta"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientPhone">WhatsApp Number</label>
+                <input
+                  type="tel"
+                  id="patientPhone"
+                  name="phone"
+                  placeholder="e.g. 9876543210"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="preferredSlot">Preferred Time</label>
+                <select id="preferredSlot" name="slot">
+                  <option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>
+                  <option value="Afternoon (1 PM – 5 PM)">Afternoon (1 PM – 5 PM)</option>
+                  <option value="Evening (5 PM – 8:30 PM)">Evening (5 PM – 8:30 PM)</option>
+                  <option value="Weekend Slot">Weekend Slot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="treatmentSelect">Treatment / Package</label>
+              <select id="treatmentSelect" name="treatment">
+                <option value="Consultation & Digital X-Ray (₹299)">Consultation &amp; Digital X-Ray (₹299)</option>
+                <option value="Checkup + Scaling & Polish (₹799)">Checkup + Scaling &amp; Polish (₹799)</option>
+                <option value="Laser Teeth Whitening (₹4,999)">Laser Teeth Whitening (₹4,999)</option>
+                <option value="Clear Aligner Assessment (₹499)">Clear Aligner Assessment (₹499)</option>
+                <option value="Smile Design / Veneers Consult">Smile Design / Veneers Consult</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              Confirm Appointment Slot
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="info-card">
+          <span class="eyebrow">CLINIC DETAILS</span>
+          <h3 data-config="clinicNamePlain">AuraSmile Dental Studio</h3>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Address</strong>
+              <span data-config="address">Suite 204, Pali Hill Road, Bandra West, Mumbai 400050</span>
+            </div>
+            <div class="info-item">
+              <strong>Clinic Hours</strong>
+              <span data-config="timings">Mon–Sat: 10:00 AM – 8:30 PM | Sun: 10:30 AM – 3:00 PM</span>
+            </div>
+            <div class="info-item">
+              <strong>Call / WhatsApp</strong>
+              <a href="tel:+919876543210" data-config="phoneLink">+91 98765 43210</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-emoji" aria-hidden="true">📍</div>
+            <p data-config="mapLabel">Opposite Gold’s Gym, Pali Hill</p>
+            <a
+              href="https://maps.google.com/?q=Bandra+West+Mumbai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+              data-config="mapsUrl"
+            >
+              Get Directions
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        © <span id="currentYear"></span>
+        <span data-config="clinicNamePlain">AuraSmile Dental Studio</span>. All rights reserved.
+      </p>
+      <p>Modern Gen-Z dental clinic demo template — ready for instant customization.</p>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP ================= -->
+  <a
+    href="#"
+    class="whatsapp-float js-whatsapp-link"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Clinic"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>Book on WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

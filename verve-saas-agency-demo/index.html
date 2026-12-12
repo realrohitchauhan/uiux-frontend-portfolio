@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Chauhan — UI/UX &amp; Frontend Portfolio</title>
+  <meta
+    name="description"
+    content="UI/UX & Frontend Developer portfolio featuring interactive web prototypes, SaaS dashboards, custom e-commerce, and high-converting local business websites."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Portfolio Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-config="agencyNameHTML">Rohit<span>.studio</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#work">All Projects (8)</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Hire / Start Project</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="live-ping" aria-hidden="true"></span>
+            <span data-config="availability">OPEN FOR FREELANCE PROJECTS &amp; UI/UX + FRONTEND ROLES</span>
+          </div>
+
+          <h1 class="hero-title">
+            Websites &amp; products built to<br />
+            <span>turn clicks into clients.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Hi, I’m <strong data-config="ownerName">Rohit Chauhan</strong> (<span data-config="location">India • Remote</span>) — a UI/UX &amp;
+            Frontend Designer/Developer crafting Figma-to-HTML builds, interactive
+            SaaS interfaces, and high-converting local business sites.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore 8 Live Projects →</a>
+            <a href="#contact" class="btn btn-secondary">Book 15-Min Discovery</a>
+          </div>
+
+          <div class="metric-strip">
+            <div>
+              <strong>8+ Live</strong>
+              <span>Industry Builds</span>
+            </div>
+            <div>
+              <strong>2–7 Days</strong>
+              <span>Fast Delivery</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Figma to Responsive Code</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SaaS-style Live UI Mockup Card -->
+        <div class="hero-ui" aria-label="Performance preview card">
+          <div class="ui-window">
+            <div class="ui-topbar">
+              <div class="dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="ui-url" data-config="portfolioDomain">realrohitchauhan.github.io/uiux-frontend-portfolio</span>
+              <span class="ui-badge">PORTFOLIO</span>
+            </div>
+
+            <div class="ui-body">
+              <div class="ui-kpi-row">
+                <div class="kpi-box">
+                  <span class="kpi-label">Case Studies &amp; Apps</span>
+                  <strong>8 Projects</strong>
+                  <span class="kpi-up">✓ UX, SaaS &amp; Local</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Avg. Load Speed</span>
+                  <strong>0.6s</strong>
+                  <span class="kpi-up">✓ Zero framework bloat</span>
+                </div>
+              </div>
+
+              <div class="ui-bars" aria-hidden="true">
+                <div class="bar-label">
+                  <span>Mobile-First Responsiveness</span>
+                  <span>100%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+
+                <div class="bar-label">
+                  <span>Figma-to-HTML Accuracy</span>
+                  <span>100%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-cyan" style="width: 100%"></div></div>
+              </div>
+
+              <div class="ui-stack">
+                <span>Figma UI/UX</span>
+                <span>Semantic HTML5</span>
+                <span>Modern CSS3</span>
+                <span>Vanilla JS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALL 8 PORTFOLIO PROJECTS ================= -->
+    <section class="section section-alt" id="work">
+      <div class="container">
+        <div class="work-top">
+          <div>
+            <span class="eyebrow">PORTFOLIO SHOWCASE</span>
+            <h2>8 Live Industry Projects &amp; Case Studies</h2>
+          </div>
+
+          <div class="work-filters" role="tablist" aria-label="Filter portfolio projects">
+            <button type="button" class="work-tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+            <button type="button" class="work-tab" data-filter="ux" role="tab" aria-selected="false">UX &amp; E-Commerce</button>
+            <button type="button" class="work-tab" data-filter="saas" role="tab" aria-selected="false">SaaS &amp; Dashboards</button>
+            <button type="button" class="work-tab" data-filter="local" role="tab" aria-selected="false">Local Business</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES BENTO ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CAPABILITIES</span>
+          <h2>Focused Deliverables. Zero Fluff.</h2>
+          <p>Built for startups, busy developers needing Figma-to-code support, and growth-focused local brands.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="chip">CORE OFFERING</span>
+            <h3>Figma to Pixel-Perfect HTML / CSS / JS</h3>
+            <p>
+              Clean, semantic, accessible markup with fluid responsive breakpoints,
+              CSS variables, and interactive states—ready for any backend or static host.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <span class="chip chip-cyan">UX CASE STUDIES</span>
+            <h3>Product Flows &amp; Prototypes</h3>
+            <p>Edge-case-aware mobile web journeys designed around real user stress &amp; constraints.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="chip">LOCAL GROWTH</span>
+            <h3>Small Business Websites</h3>
+            <p>WhatsApp lead routing, Google Maps integration, and zero-cost hosting setup.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="chip chip-cyan">FAST TURNAROUND</span>
+            <h3>UI Redesign &amp; Speed Rescue</h3>
+            <p>
+              Turn outdated, slow websites into modern mobile-first pages that load
+              instantly and convert visitors into WhatsApp or form leads.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING WITH INR / USD TOGGLE ================= -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="pricing-top">
+          <div>
+            <span class="eyebrow">TRANSPARENT PRICING</span>
+            <h2>Fixed Scope. Predictable Delivery.</h2>
+          </div>
+
+          <div class="currency-switch" role="group" aria-label="Switch currency">
+            <button type="button" class="curr-btn active" data-currency="inr">INR (₹)</button>
+            <button type="button" class="curr-btn" data-currency="usd">USD ($)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <span class="tier">FIGMA TO CODE</span>
+              <div class="price-val" data-inr="₹2,999" data-usd="$79">₹2,999</div>
+              <span class="price-sub">per responsive page</span>
+              <ul class="tier-list">
+                <li>100% pixel-accurate HTML &amp; CSS</li>
+                <li>Mobile, tablet &amp; desktop breakpoints</li>
+                <li>Clean, commented, developer-ready code</li>
+                <li>48-hour delivery turnaround</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline js-pick-pkg" data-pkg="Figma to HTML Page">
+              Select This Package
+            </button>
+          </article>
+
+          <article class="price-card price-featured">
+            <div class="badge-pop">MOST POPULAR</div>
+            <div>
+              <span class="tier">GROWTH LANDING PAGE</span>
+              <div class="price-val" data-inr="₹7,999" data-usd="$249">₹7,999</div>
+              <span class="price-sub">design + code + deploy</span>
+              <ul class="tier-list">
+                <li>Custom Figma UI + production build</li>
+                <li>WhatsApp &amp; Web3Forms lead setup</li>
+                <li>Free Cloudflare Pages deployment</li>
+                <li>2 rounds of revisions included</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary js-pick-pkg" data-pkg="Growth Landing Page">
+              Book Growth Sprint
+            </button>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <span class="tier">MULTI-PAGE STUDIO SITE</span>
+              <div class="price-val" data-inr="₹14,999" data-usd="$499">₹14,999</div>
+              <span class="price-sub">up to 5 custom pages</span>
+              <ul class="tier-list">
+                <li>Complete brand UI kit in Figma</li>
+                <li>Interactive filters, tabs &amp; forms</li>
+                <li>On-page SEO &amp; speed optimization</li>
+                <li>14 days post-launch support</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline js-pick-pkg" data-pkg="Multi-Page Studio Site">
+              Request Proposal
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How fast can we launch my website?</summary>
+            <p>Single landing pages and Figma-to-HTML conversions ship within 2–7 days depending on scope.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I have to pay monthly hosting fees?</summary>
+            <p>For static websites, I help deploy on free-tier hosting (like Cloudflare Pages) so you only pay for your domain name.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments and revisions work?</summary>
+            <p>50% advance to kick off, 50% on final approval before handover. Every package includes 2 structured revision rounds.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">LET’S BUILD</span>
+          <h2>Have a Project, Role, or Figma File Ready?</h2>
+          <p>
+            Share a quick brief below or message directly on WhatsApp. I reply to
+            every inquiry within a few hours.
+          </p>
+
+          <div class="direct-box">
+            <div>
+              <strong>GitHub Profile</strong>
+              <a href="https://github.com/realrohitchauhan" target="_blank" rel="noopener noreferrer" data-config="githubLink">github.com/realrohitchauhan</a>
+            </div>
+            <div id="emailRow">
+              <strong>Email</strong>
+              <a href="mailto:hello@rohitchauhan.in" data-config="emailLink">hello@rohitchauhan.in</a>
+            </div>
+            <div id="whatsappRow" style="display: none;">
+              <strong>WhatsApp Direct</strong>
+              <a href="#" class="js-whatsapp-link" target="_blank" rel="noopener noreferrer" data-config="phoneDisplay">Chat on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="agencyForm" class="agency-form" novalidate>
+            <div class="form-group">
+              <label for="clientName">Your Name</label>
+              <input type="text" id="clientName" placeholder="e.g. Siddharth Nair" required />
+            </div>
+
+            <div class="form-group">
+              <label for="clientContact">Email or WhatsApp</label>
+              <input type="text" id="clientContact" placeholder="e.g. siddharth@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pkgSelect">Package / Inquiry Type</label>
+              <select id="pkgSelect">
+                <option value="Growth Landing Page">Growth Landing Page</option>
+                <option value="Figma to HTML Page">Figma to HTML Page</option>
+                <option value="Multi-Page Studio Site">Multi-Page Studio Site</option>
+                <option value="UI/UX or Frontend Job Opportunity">UI/UX or Frontend Job Opportunity</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectNotes">Short Brief</label>
+              <textarea id="projectNotes" rows="3" placeholder="Tell me about your business, role, or share your Figma link..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              Send Project Inquiry
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> <span data-config="agencyPlain">Rohit Chauhan</span>. Crafted with clean HTML, CSS &amp; JS.</p>
+      <p>UI/UX &amp; Frontend Portfolio • Ready for Cloudflare Pages</p>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float js-whatsapp-link" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <span>Chat on WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
