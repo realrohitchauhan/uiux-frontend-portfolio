@@ -1,16 +1,18 @@
-# IronPulse Fitness — Turn Google Maps Searches Into Gym Walk-Ins
+# IronPulse Fitness — Gym Landing Page
 
-> **Local gyms spend lakhs on equipment, then lose daily Google Maps searches because they only have an Instagram page.**
-> **IronPulse** is built to do one job for gym owners: convert local visitors into **3-Day Free Trial walk-ins** and **direct WhatsApp inquiries** — with **₹0/month hosting fees**.
+**Live Demo:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/ironpulse-gym-demo/
 
----
+## Overview
 
-### Why Local Gym Owners Buy This
-* **Built Around Walk-Ins, Not Fluff:** Every membership card (`Monthly`, `Quarterly Transformation`, `Annual Pro`) scrolls straight to the trial pass form with that plan pre-selected — and generates a pre-filled WhatsApp message.
-* **Zero Recurring Hosting Trap:** Runs cleanly on free static hosting (Cloudflare Pages) — the gym owner only pays for their `.in` / `.com` domain.
-* **60-Second Prospect Customization:** Edit `GYM_CONFIG` at the top of `script.js` (`gymNameHTML`, `cityArea`, `timings`, `whatsappNumber`, `mapsUrl`) to send any local gym a personalized live preview in 1 minute.
+A single-page responsive landing page for a local gym and strength studio, built with HTML, CSS, and vanilla JavaScript.
 
----
+## Included Sections & Behavior
 
-### Ready-to-Send WhatsApp Pitch
-> *"Namaste Sir! Google Maps par log roz aas-paas ke gyms search karte hain — maine **[Gym Name]** ke liye ek sample website banayi hai jisse visitors seedha **3-Day Free Trial** book karke aapke **WhatsApp** par aa sakte hain. Isme monthly hosting bilkul free rahegi. Ek baar preview dekhein: [Live Link]!"*
+- Hero banner with studio hours badge, WhatsApp quick-chat CTA, and facility stats
+- Training programs grid and studio onboarding highlights
+- INR membership cards (`Monthly`, `Quarterly`, `Annual`) that scroll to `#contact` and pre-select the chosen plan
+- 3-day free trial form with validation, optional Web3Forms integration, and a pre-filled WhatsApp confirmation link
+
+## Customization
+
+Edit `GYM_CONFIG` at the top of `script.js` to change the gym name, area, address, timings, phone number, WhatsApp number, and Google Maps link. Accent color can be updated via `--accent` in `styles.css`.

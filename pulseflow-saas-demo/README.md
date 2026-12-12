@@ -1,16 +1,14 @@
-# PulseFlow — B2B Client Ops & Portal SaaS
+# PulseFlow — B2B SaaS Landing Page
 
-> **Agencies lose hours every week chasing client feedback across WhatsApp, Google Drive, and spreadsheets.**
-> **PulseFlow** is a Linear-inspired B2B SaaS landing page built to let founders **click inside the workspace** before ever signing up.
+**Live Demo:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/pulseflow-saas-demo/
 
----
+## Overview
 
-### What Makes This SaaS Page Convert
-* **Try-Before-You-Sign Hero Mockup:** Visitors click directly between `Overview`, `Deliverables`, and `Invoices` tabs inside the hero window to experience magic-link client approvals.
-* **Frictionless Pricing Switch:** `Monthly` vs `Annual (Save 20%)` toggle dynamically updates plan tiers (`$0`, `$29/$23`, `$79/$63`) and pre-selects the chosen plan in the 14-day workspace form.
-* **Sub-Second Load:** Zero React/bundler overhead — pure semantic HTML5, modern CSS, and vanilla JS.
+A dark-mode landing page for a fictional client portal SaaS product. Built to keep the layout clean and let visitors click through basic product screens directly in the hero section.
 
----
+## Features
 
-### Client Pitch Line
-> *"Hi [Name], here’s a clean, Linear-inspired SaaS launch page (**PulseFlow**) with an interactive workspace preview inside the hero and a Monthly/Annual billing toggle: [Live Link]. I can craft a fast, conversion-focused site like this for your product in under a week."*
+- Interactive workspace mockup in the hero (`Overview`, `Deliverables`, and `Invoices` tabs)
+- `Monthly` vs `Annual (Save 20%)` billing cycle switch updating plan prices
+- Plan buttons that scroll to the workspace trial form and pre-select the chosen tier
+- Responsive navigation and clean vanilla JS (`script.js`)

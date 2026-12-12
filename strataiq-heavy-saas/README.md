@@ -1,22 +1,21 @@
-# StrataIQ — AI Revenue & Retention Intelligence SaaS
+# StrataIQ — SaaS Marketing Site & Analytics Sandbox
 
-> **Most SaaS portfolios stop at a pretty hero banner. StrataIQ ships both an enterprise marketing site AND a working multi-view product sandbox.**
+**Live Demo:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/strataiq-heavy-saas/  
+**Direct App Sandbox:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/strataiq-heavy-saas/app.html
 
----
+## Overview
 
-### Why This Stands Out to Founders & Tech Teams
-B2B buyers don't book ₹30k/mo software demos from static screenshots — they want to **feel the product** and **see the ROI**.
+StrataIQ is a two-part B2B SaaS project for customer retention and revenue analytics. Instead of stopping at a static landing page, it links directly into a working multi-view frontend dashboard (`app.html`) populated with sample account data.
 
-* **1. Enterprise Marketing Site (`index.html`):**
-  * **Live Telemetry Card:** Streams mock high-risk accounts (`Risk 89`) vs expansion signals in real time.
-  * **Interactive ARR ROI Simulator:** Sliders for `MRR`, `Monthly Churn %`, and `Expected Reduction` calculate protected annual revenue live.
-  * **Developer SDK Switcher:** Instant `Node.js`, `Python`, and `cURL` ingestion snippets + `Monthly/Annual (-25%)` & `USD/INR` toggles.
-* **2. Working Interactive SaaS Console (`app.html`):**
-  * **Overview Analytics:** `7D / 30D / 90D` buttons dynamically update KPIs and stacked MRR vs Playbook-Saved charts.
-  * **Customer Accounts Table:** Search companies, filter by health tier (`Healthy`, `Watch`, `At Risk`), trigger save playbooks, or **download a real CSV export**.
-  * **Playbooks, API Keys & `Ctrl+K`:** Toggle live retention automations, copy secret keys, and jump views via the Command Palette.
+## Parts
 
----
+### 1. Landing Page (`index.html`)
+- Live risk-feed preview card linking to the sandbox
+- Interactive ARR & churn ROI calculator using range sliders (`MRR`, `Monthly Churn %`, `Expected Reduction`)
+- SDK code snippet switcher (`Node.js`, `Python`, `cURL`)
+- Pricing section with `Monthly / Annual (-25%)` and `USD / INR` toggles
 
-### Client / Recruiter Pitch Line
-> *"Here’s **StrataIQ**, a two-part B2B SaaS build in pure HTML/CSS/JS — featuring an interactive ARR ROI calculator on the landing page and a live multi-view analytics sandbox (`app.html`) with CSV export and `Ctrl+K` navigation: [Live Link]"*
+### 2. Dashboard Sandbox (`app.html`)
+- **Overview:** `7D / 30D / 90D` timeframe selector updating KPIs and the stacked bar chart
+- **Accounts:** Searchable table with health-score filtering (`Healthy`, `Watch`, `At Risk`), playbook action triggers, and a working CSV export (`strataiq-accounts-export.csv`)
+- **Playbooks & API Keys:** Interactive automation toggles, API key copy button, and a `Ctrl+K` quick-jump modal

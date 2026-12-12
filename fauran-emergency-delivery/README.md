@@ -1,35 +1,32 @@
-# Fauran — Urgent Delivery. Zero App. Zero Signup.
+# Fauran — Browser-First Emergency Delivery Prototype
 
-> **An exam admit card left on a desk. A passport needed across town. Spare keys outside a locked door.**
-> When someone is panicking, forcing them to download a 90 MB app and fill a signup form is broken UX. **Fauran** lets them dispatch a verified bike rider in a mobile browser — with **just a phone number**.
+**Live Prototype:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/
 
----
+## Background
 
-### Why Fauran Exists (The Real Use Case)
-Apps like Porter or Swiggy Genie are built for planned, everyday errands. In a **one-time emergency**, stressed users abandon slow onboarding, SMS OTPs fail indoors, and budget Android phones kill browser tabs when switching to GPay or WhatsApp.
+Most delivery apps (Porter, Swiggy Genie, Borzo) work well for planned errands, but they add too much friction during a one-time emergency—like a forgotten exam admit card, spare house keys, or urgent medicine. People in a hurry do not want to download an app or fill out a full signup form just to book one bike rider.
 
-**Fauran strips away everything except the emergency:**
-* **Book in 4 Calm Steps:** `Item Template` → `Phone Verify` → `Fixed Fare Pay` → `Live Track + 4-Digit PIN` *(Name, email & saved addresses are requested **only after** delivery).*
-* **Receiver / Family Pays (Built for India):** Student stranded at an exam hall? Toggle **"Receiver / Family pays"** to send a 1-tap UPI link on WhatsApp to parents at home.
-* **WhatsApp-First + Low-Memory Recovery:** Pre-filled WhatsApp verification removes typing OTPs under stress—with persistent *"Waiting"* recovery banners plus **SMS & Voice Call** fallbacks so no user ever gets stuck.
-* **Lean Parcel Safety:** Closed-pouch pickup photo, prohibited-items declaration, 4-digit handover PIN, and an optional tamper-evident pouch (`+₹25`).
+Fauran is a mobile-web UX prototype built around that single situation: urgent two-wheeler delivery in a browser using only a phone number.
 
----
+## Key Flows Included
 
-### Interactive Prototype & Failure Simulator (`index.html`)
-Built inside an authentic mobile-browser frame (`fauran.in`) paired with a **Recruiter Edge-Case Simulator** so teams can test not just the happy path, but **5 designed failure states**:
+- **Book (`fauran.in/book`):** Quick item templates (document, medicine, keys, charger), pickup/drop inputs, a "Who hands over at pickup?" toggle, and three upfront speed tiers (`Now`, `Within 1 hour`, `Today`).
+- **Verify (`fauran.in/verify`):** Phone number login only. Starts with a pre-filled WhatsApp check so users don't have to wait on delayed SMS OTPs, with SMS and voice-call fallbacks if WhatsApp fails.
+- **Review & Pay (`fauran.in/review-pay`):** Fixed fare summary, an optional sealed tamper-evident pouch (`+₹25`), safety declaration, and a **Receiver / Family pays** option (for cases where someone at the drop or pickup point needs to pay via UPI).
+- **Live Track (`fauran.in/track`):** Verified rider details, route progress bar, a 4-digit handover PIN, and a WhatsApp tracking share button.
+- **Post-Delivery (`fauran.in/delivered`):** Name, email receipt, and rider rating are kept optional and asked only after the item is delivered.
 
-| Screen / Edge Case | What It Solves |
-| :--- | :--- |
-| **WhatsApp Return Interrupted** | Keeps booking alive if Android kills Chrome; instant SMS/Voice fallback |
-| **UPI App Switch Pending** | Calm Amber hold banner (`#FEF3C7` + `#451A03`) with Card fallback |
-| **No Rider Found Nearby** | Honest search-widening (`3 km Free`) or user-chosen `+₹30 Priority Boost` |
-| **Wrong Delivery PIN** | Retry limit + 1-tap receiver call verification without panic |
-| **Cancel Booking** | Upfront ₹ refund rule shown clearly before confirming cancellation |
+## Edge Cases & Failure States
 
-*Visual System: Deep Navy (`#0F1F38`) + Calm Green (`#15805A`) • Accessible Amber for warnings • Red strictly for genuine errors.*
+The desktop view includes a side panel next to the mobile frame to test five non-happy paths:
+- Interrupted WhatsApp verification (keeps the browser session alive instead of restarting)
+- UPI payment pending after switching apps
+- No rider found nearby (option to widen radius or add a `+₹30` priority boost)
+- Wrong delivery PIN entered at drop-off
+- Booking cancellation with clear refund rules
 
----
+## Files
 
-### Portfolio Pitch Line
-> *"I designed & coded **Fauran** — a browser-first emergency delivery prototype built for high-stress moments. It replaces app installs and upfront signups with WhatsApp-first verification, Receiver Pays UPI, and 5 calm failure-recovery flows: [Live Link]"*
+- `index.html` — Mobile browser frame + interactive edge-case simulator panel
+- `styles.css` — Deep navy (`#0F1F38`), calm green (`#15805A`), amber warnings, and red error states
+- `script.js` — Screen routing, fare updates, OTP/WhatsApp fallbacks, and failure state triggers
