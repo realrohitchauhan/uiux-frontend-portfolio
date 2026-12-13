@@ -224,8 +224,10 @@ body {
 }
 
 .frame-wrap.mobile {
-  width: 375px;
+  width: 390px;
   max-width: 100%;
+  border: 6px solid #1e2433;
+  border-radius: 26px;
 }
 
 iframe {
