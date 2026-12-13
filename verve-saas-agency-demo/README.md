@@ -4,7 +4,7 @@
 
 ## Overview
 
-The main portfolio hub connecting all 8 projects in this repository. Includes category filtering (`All`, `UX & E-Commerce`, `SaaS & Dashboards`, `Local Business`), an `INR (₹) / USD ($)` pricing toggle, FAQ accordion, and an inquiry form.
+The main portfolio hub connecting all 9 projects in this repository. Includes category filtering (`All`, `UX & E-Commerce`, `SaaS & Dashboards`, `Local Business`), an `INR (₹) / USD ($)` pricing toggle, FAQ accordion, and an inquiry form.
 
 ## Configuration
 

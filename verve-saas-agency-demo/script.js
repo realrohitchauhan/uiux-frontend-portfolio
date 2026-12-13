@@ -22,7 +22,7 @@ const AGENCY_CONFIG = {
 
 /**
  * ============================================================
- * ALL 8 LIVE PORTFOLIO PROJECTS
+ * ALL 9 LIVE PORTFOLIO PROJECTS
  * Update `liveUrl` once you deploy each project on Cloudflare Pages!
  * (Relative paths `../folder/index.html` work automatically locally.)
  * ============================================================
@@ -115,6 +115,17 @@ const PORTFOLIO_PROJECTS = [
       'High-trust residential tower showcase with RERA badge, interactive 2/3/4 BHK unit filters, lifestyle amenities, and brochure + site-visit lead capture.',
     tags: ['Unit Filters', 'Brochure Leads', 'Luxury UI'],
     liveUrl: '../skyline-realty-demo/index.html'
+  },
+  {
+    title: 'HTML Email Templates (4-Pack)',
+    category: 'ux',
+    badge: 'HTML EMAILS • TABLE LAYOUT',
+    audience: 'For D2C Brands & Agencies',
+    bannerStyle: 'linear-gradient(135deg, #111520, #4F46E5); color: #FFFFFF;',
+    pitch:
+      '4 table-based, inline-CSS email templates (ODD NINE Launch, Fauran Receipt, Roast & Crumb Offer, PulseFlow Onboarding) inside an interactive Desktop/Mobile inbox previewer.',
+    tags: ['Table HTML', 'Inline CSS', 'Desktop/Mobile Preview'],
+    liveUrl: '../html-email-templates/index.html'
   }
 ];
 

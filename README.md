@@ -1,6 +1,6 @@
 # Rohit Chauhan — UI/UX & Frontend Portfolio
 
-A collection of 8 responsive web builds and interactive prototypes built with HTML, CSS, and vanilla JavaScript.
+A collection of 9 responsive web builds, email templates, and interactive prototypes built with HTML, CSS, and vanilla JavaScript.
 
 **Live Portfolio:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/
 
@@ -12,6 +12,7 @@ A collection of 8 responsive web builds and interactive prototypes built with HT
 | **ODD NINE** | Streetwear sneaker store with an A4 foot-size finder, live shoelace customizer, and cart drawer | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/odd-nine-footwear/) |
 | **StrataIQ** | Two-part B2B SaaS concept with an ARR ROI calculator and an interactive analytics console (`app.html`) | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/strataiq-heavy-saas/) |
 | **PulseFlow** | SaaS landing page with clickable workspace tabs in the hero and a monthly/annual pricing switch | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/pulseflow-saas-demo/) |
+| **HTML Email Templates** | 4 responsive table-based, inline-CSS email templates inside an interactive Desktop/Mobile preview gallery | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/html-email-templates/) |
 
 ## Business & Landing Page Templates
 

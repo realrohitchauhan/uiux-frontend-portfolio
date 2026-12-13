@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Email Templates — Responsive Table Showcase</title>
+  <meta
+    name="description"
+    content="4 production-ready HTML email templates built with table layouts and inline CSS (zero JavaScript inside emails) for e-commerce, transactional receipts, and SaaS onboarding."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+  <div class="gallery-shell">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="side-top">
+        <span class="pill">HTML EMAIL SHOWCASE</span>
+        <h1>Table-Based Email Templates</h1>
+        <p>Built with <code>&lt;table&gt;</code> layouts and inline CSS (zero JS inside emails) for Gmail, Outlook, and Apple Mail compatibility.</p>
+      </div>
+
+      <div class="template-list" role="tablist" aria-label="Select HTML email template">
+        <button type="button" class="tpl-item active" data-id="oddnine" role="tab" aria-selected="true">
+          <strong>ODD NINE // Drop 01</strong>
+          <span>Product Launch • Streetwear</span>
+        </button>
+        <button type="button" class="tpl-item" data-id="fauran" role="tab" aria-selected="false">
+          <strong>Fauran // Dispatch Receipt</strong>
+          <span>Transactional • Tracking &amp; PIN</span>
+        </button>
+        <button type="button" class="tpl-item" data-id="roast" role="tab" aria-selected="false">
+          <strong>Roast &amp; Crumb // Weekend Offer</strong>
+          <span>Promo Newsletter • Coupon Box</span>
+        </button>
+        <button type="button" class="tpl-item" data-id="pulseflow" role="tab" aria-selected="false">
+          <strong>PulseFlow // Welcome Email</strong>
+          <span>SaaS Onboarding • Checklist</span>
+        </button>
+      </div>
+
+      <div class="side-foot">
+        <a href="../verve-saas-agency-demo/" class="back-link">← Back to Portfolio Hub</a>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN INBOX PREVIEW ================= -->
+    <main class="preview-area">
+      <header class="toolbar">
+        <div class="inbox-meta">
+          <div class="meta-line">
+            <span>Subject:</span>
+            <strong id="metaSubject">ODD NINE // Drop 01 Is Live + Free Custom Laces</strong>
+          </div>
+          <div class="meta-line">
+            <span>From:</span>
+            <em id="metaFrom">ODD NINE Studio &lt;drops@oddnine.in&gt;</em>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="view-switch" role="group" aria-label="Viewport size">
+            <button type="button" class="vp-btn active" data-width="desktop">Desktop (680px)</button>
+            <button type="button" class="vp-btn" data-width="mobile">Mobile (375px)</button>
+          </div>
+          <button type="button" class="btn-action" id="copyHtmlBtn">Copy Email HTML</button>
+          <a href="emails/odd-nine-drop.html" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary" id="openRawLink">
+            Open Raw File ↗
+          </a>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="frame-wrap desktop" id="frameWrap">
+          <iframe
+            id="emailFrame"
+            src="emails/odd-nine-drop.html"
+            title="Live HTML Email Preview"
+          ></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="preview.js"></script>
+</body>
+</html>
