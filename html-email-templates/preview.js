@@ -1,21 +1,21 @@
 const TEMPLATES = {
   oddnine: {
-    file: 'emails/odd-nine-drop.html',
+    file: 'emails/odd-nine-drop.html?v=2',
     subject: 'ODD NINE // Drop 01 Is Live + Free Custom Laces',
     from: 'ODD NINE Studio <drops@oddnine.in>'
   },
   fauran: {
-    file: 'emails/fauran-receipt.html',
+    file: 'emails/fauran-receipt.html?v=2',
     subject: 'Fauran — Urgent Rider Dispatched (#FRN-8492)',
     from: 'Fauran Dispatch <updates@fauran.in>'
   },
   roast: {
-    file: 'emails/roast-crumb-promo.html',
+    file: 'emails/roast-crumb-promo.html?v=2',
     subject: 'Roast & Crumb — 20% Off Morning Oat Lattes & Bakes',
     from: 'Roast & Crumb <hello@roastandcrumb.in>'
   },
   pulseflow: {
-    file: 'emails/pulseflow-welcome.html',
+    file: 'emails/pulseflow-welcome.html?v=2',
     subject: 'PulseFlow — Your Client Workspace Is Ready',
     from: 'PulseFlow Team <welcome@pulseflow.io>'
   }
