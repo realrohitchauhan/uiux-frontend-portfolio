@@ -1,10 +1,18 @@
 # Rohit Chauhan — UI/UX & Frontend Portfolio
 
-A collection of 9 responsive web builds, email templates, and interactive prototypes built with HTML, CSS, and vanilla JavaScript.
+A collection of 9 responsive web templates, interactive UX prototypes, and HTML email designs built with semantic HTML5, modern CSS3, and vanilla JavaScript (no external frameworks or build tools required).
 
-**Live Portfolio:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/
+**Live Portfolio Hub:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/
 
-## UX & Product Builds
+## Preview Gallery
+
+| Fauran (Mobile UX Prototype) | HTML Email Showcase (Table Layout) |
+| :---: | :---: |
+| ![Fauran Mobile Prototype](./previews/fauran-preview.png) | ![HTML Email Showcase](./previews/emails-preview.png) |
+| **IronPulse Fitness (Local Gym)** | **AuraSmile Studio (Dental Clinic)** |
+| ![IronPulse Gym](./previews/ironpulse-preview.png) | ![AuraSmile Dental](./previews/aurasmile-preview.png) |
+
+## UX, E-Commerce & SaaS Builds
 
 | Project | Summary | Live Demo |
 | :--- | :--- | :--- |
@@ -25,8 +33,12 @@ A collection of 9 responsive web builds, email templates, and interactive protot
 
 ## Running Locally
 
-Clone the repo and open `index.html` (which redirects to [`verve-saas-agency-demo/`](./verve-saas-agency-demo/)) or run any local static server from the root directory:
+Clone the repository and open `index.html` (which redirects to [`verve-saas-agency-demo/`](./verve-saas-agency-demo/)) or start a static server from the root folder:
 
 ```bash
 python -m http.server 8000
 ```
+
+## License
+
+[MIT](./LICENSE)
