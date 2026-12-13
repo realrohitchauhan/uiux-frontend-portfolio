@@ -16,7 +16,8 @@ const AGENCY_CONFIG = {
   email: '',
   phoneDisplay: '',
   whatsappNumber: '', // e.g. '9198XXXXXXXX'
-  web3FormsKey: ''
+  web3FormsKey: 'c144c1e3-e224-4a63-8eef-6c3d196f80e1',
+  clarityProjectId: '' // Optional: paste free Microsoft Clarity ID for heatmaps & visitor counts
 };
 
 /**
@@ -309,17 +310,22 @@ function initAgencyForm() {
       if (AGENCY_CONFIG.web3FormsKey) {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
           body: JSON.stringify({
             access_key: AGENCY_CONFIG.web3FormsKey,
+            from_name: 'Rohit Portfolio',
             subject: `New Portfolio Inquiry — ${pkg}`,
             name,
             contact,
             package: pkg,
-            notes
+            message: notes || `Inquiry for ${pkg} (${contact})`
           })
         });
-        if (!res.ok) throw new Error('Submission failed');
+        const result = await res.json();
+        if (!res.ok || !result.success) throw new Error('Submission failed');
       }
 
       statusEl.classList.add('success');
@@ -343,12 +349,31 @@ function initAgencyForm() {
       form.reset();
     } catch {
       statusEl.classList.add('error');
-      statusEl.textContent = 'Unable to send right now. Please message directly on WhatsApp.';
+      statusEl.textContent = AGENCY_CONFIG.whatsappNumber
+        ? 'Unable to send right now. Please message directly on WhatsApp.'
+        : 'Unable to send right now. Please connect via GitHub instead.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Project Inquiry';
     }
   });
+}
+
+function initAnalytics() {
+  const id = AGENCY_CONFIG.clarityProjectId;
+  if (!id) return;
+  ((c, l, a, r, i, t, y) => {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = `https://www.clarity.ms/tag/${i}`;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', id);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -359,4 +384,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCurrencyToggle();
   initPackagePickers();
   initAgencyForm();
+  initAnalytics();
 });
