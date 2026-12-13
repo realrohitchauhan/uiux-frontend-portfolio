@@ -41,4 +41,4 @@ python -m http.server 8000
 
 ## License
 
-[MIT](./LICENSE)
+Website and email templates are [MIT](./LICENSE) licensed; original UX case studies (Fauran, ODD NINE) are © 2026 Rohit Chauhan.

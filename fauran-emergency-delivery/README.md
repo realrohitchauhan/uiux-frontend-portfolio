@@ -30,3 +30,7 @@ The desktop view includes a side panel next to the mobile frame to test five non
 - `index.html` — Mobile browser frame + interactive edge-case simulator panel
 - `styles.css` — Deep navy (`#0F1F38`), calm green (`#15805A`), amber warnings, and red error states
 - `script.js` — Screen routing, fare updates, OTP/WhatsApp fallbacks, and failure state triggers
+
+---
+
+© 2026 Rohit Chauhan — Portfolio Case Study.

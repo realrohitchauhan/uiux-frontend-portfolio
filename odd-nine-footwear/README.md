@@ -16,3 +16,7 @@ ODD NINE is a streetwear sneaker e-commerce project focused on two common online
 ## Stack
 
 Built with HTML5, CSS3 (Grid/Flexbox), and vanilla JavaScript. No external frameworks or build tools needed.
+
+---
+
+© 2026 Rohit Chauhan — Portfolio Case Study.
