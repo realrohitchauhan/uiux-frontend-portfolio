@@ -37,7 +37,8 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Urgent delivery with zero app install and zero upfront signup. Includes WhatsApp-first verification, Receiver Pays UPI flow, 4-digit handover PIN, and 5 failure-state simulators.',
     tags: ['5 Core Screens', '5 Edge Cases', 'No-App UX'],
-    liveUrl: '../fauran-emergency-delivery/index.html'
+    liveUrl: '../fauran-emergency-delivery/index.html',
+    caseStudyUrl: '../fauran-emergency-delivery/case-study.html'
   },
   {
     title: 'ODD NINE — Precision Fit Sneakers & Lace Lab',
@@ -212,9 +213,16 @@ function renderPortfolioProjects(filter = 'all') {
           </div>
           <div class="work-foot">
             <span class="work-audience">${proj.audience}</span>
-            <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link">
-              Open Live Demo ↗
-            </a>
+            <div class="work-foot-links">
+              ${
+                proj.caseStudyUrl
+                  ? `<a href="${proj.caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="work-link work-link-alt">Case Study</a>`
+                  : ''
+              }
+              <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link">
+                Open Live Demo ↗
+              </a>
+            </div>
           </div>
         </div>
       </article>

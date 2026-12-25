@@ -1,6 +1,7 @@
 # Fauran — Browser-First Emergency Delivery Prototype
 
-**Live Prototype:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/
+**Live Prototype:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/  
+**Full UX Case Study:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/case-study.html
 
 ## Background
 
@@ -28,6 +29,7 @@ The desktop view includes a side panel next to the mobile frame to test five non
 ## Files
 
 - `index.html` — Mobile browser frame + interactive edge-case simulator panel
+- `case-study.html` — Full 12-section UX Case Study essay (design principles, failure recovery, trade-offs, and metrics)
 - `styles.css` — Deep navy (`#0F1F38`), calm green (`#15805A`), amber warnings, and red error states
 - `script.js` — Screen routing, fare updates, OTP/WhatsApp fallbacks, and failure state triggers
 
