@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fauran — UX Case Study: A Browser-First Emergency Delivery Service</title>
+  <title>Fauran Case Study | Browser-First Emergency Delivery</title>
   <meta
     name="description"
-    content="Complete UX case study for Fauran: designing a no-app, no-signup urgent delivery experience built around calm copy, Receiver Pays UPI, and failure recovery."
+    content="Case study for Fauran: urgent city delivery in a mobile browser with no app download, WhatsApp-first verification, Receiver Pays UPI, and designed failure recovery."
   />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Fauran — UX Case Study: A Browser-First Emergency Delivery Service" />
-  <meta property="og:description" content="How Fauran strips away app installs and signup walls for urgent deliveries, with WhatsApp-first verification, Receiver Pays UPI, and designed failure recovery." />
+  <meta property="og:title" content="Fauran Case Study: Urgent Delivery Without an App" />
+  <meta property="og:description" content="How Fauran removes signup and app-install friction for urgent deliveries, paired with 5 interactive edge-case recovery flows." />
   <meta property="og:url" content="https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/case-study.html" />
   <meta property="og:image" content="https://realrohitchauhan.github.io/uiux-frontend-portfolio/previews/fauran-preview.png" />
   <link
@@ -21,45 +21,53 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --paper: #faf9f5;
+      --bg: #f6f4ef;
       --surface: #ffffff;
+      --ink: #111827;
       --navy: #0f1f38;
-      --navy-soft: #1b3154;
       --green: #15805a;
-      --green-soft: #ecfdf5;
+      --soft: #4b5563;
+      --muted: #6b7280;
+      --rule: #dad5ca;
       --amber-bg: #fef3c7;
       --amber-ink: #451a03;
-      --red-ink: #b91c1c;
-      --ink: #17202e;
-      --ink-soft: #475569;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      background: var(--paper);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16.5px;
-      line-height: 1.72;
+      font-size: 16px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Top Navigation */
-    .topbar {
+    a {
+      color: var(--navy);
+      text-underline-offset: 3px;
+    }
+
+    /* Top Hairline Bar */
+    .masthead {
+      border-bottom: 1.5px solid var(--navy);
+      background: rgba(246, 244, 239, 0.95);
+      backdrop-filter: blur(6px);
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(250, 249, 245, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
-    .topbar-inner {
-      max-width: 980px;
+    .masthead-inner {
+      max-width: 1020px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -68,680 +76,633 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-link {
+    .crumb {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 15px;
-    }
-    .brand-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--navy);
-      color: #34d399;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .nav-btn.ghost {
-      color: var(--navy);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-    }
-    .nav-btn.ghost:hover { background: #f1f5f9; }
-    .nav-btn.primary {
-      color: #ffffff;
-      background: var(--green);
-      border: 1px solid var(--green);
-    }
-    .nav-btn.primary:hover { background: #11694a; }
-
-    /* Main Container */
-    .article-shell {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-    }
-
-    .kicker {
+      gap: 8px;
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(28px, 4.3vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      letter-spacing: 0.04em;
       color: var(--navy);
+      text-decoration: none;
     }
-
-    .lead {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-      margin: 0 0 24px;
+    .crumb-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--navy);
+      color: #34d399;
+      display: inline-grid;
+      place-items: center;
+      font-family: inherit;
+      font-size: 13px;
     }
+    .head-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .head-links a {
+      text-decoration: none;
+      color: var(--soft);
+    }
+    .head-links a:hover { color: var(--navy); text-decoration: underline; }
+    .head-links a.run-link {
+      color: #ffffff;
+      background: var(--green);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .head-links a.run-link:hover { background: #116648; }
 
-    /* Meta Grid */
-    .meta-strip {
+    /* Two-column Asymmetric Editorial Layout */
+    .shell {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 20px 68px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 24px;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
     }
-    .meta-label {
-      display: block;
+
+    /* Sticky Left Index Rail */
+    .rail {
+      position: sticky;
+      top: 74px;
+      font-size: 13px;
+    }
+    .rail-code {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .meta-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    /* Summary Toggle (English / Hinglish Concept Brief) */
-    .lang-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 32px;
-    }
-    .lang-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      letter-spacing: 0.08em;
+      color: var(--green);
       margin-bottom: 10px;
     }
-    .lang-head strong {
-      font-size: 14px;
+    .spec-list {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+    .spec-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .spec-list span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .spec-list strong {
+      color: var(--navy);
+      font-size: 12.5px;
+      text-align: right;
+    }
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .rail-nav a {
+      text-decoration: none;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      gap: 8px;
+    }
+    .rail-nav a em {
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .rail-nav a:hover { color: var(--navy); text-decoration: underline; }
+
+    /* Main Editorial Column */
+    .essay {
+      max-width: 690px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       color: var(--navy);
     }
-    .lang-pills {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 4px;
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--soft);
+      margin: 0 0 14px;
     }
-    .lang-pill {
+
+    /* Inline Language Switch */
+    .lang-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .lang-btn {
       appearance: none;
       border: none;
       background: transparent;
-      padding: 4px 11px;
-      border-radius: 6px;
+      padding: 0;
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
+      font-size: inherit;
+      font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
+      text-decoration: none;
     }
-    .lang-pill.active {
-      background: var(--surface);
+    .lang-btn.active {
       color: var(--navy);
-      box-shadow: 0 1px 3px rgba(15, 31, 56, 0.12);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .lang-body { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+    .hinglish-note {
+      margin: 0 0 24px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--green);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 14.5px;
+      color: var(--navy);
+    }
     .hidden { display: none; }
 
-    /* Table of Contents */
-    .toc {
-      background: #f3f5f8;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 34px;
+    /* Real Prototype Figure */
+    figure.proto-shot {
+      margin: 22px 0 34px;
     }
-    .toc-title {
+    figure.proto-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      background: #0f1f38;
+    }
+    figure.proto-shot figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Chapters */
+    .chapter {
+      padding-top: 26px;
+      margin-top: 28px;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 72px;
+    }
+    .chapter-tag {
       font-family: var(--mono);
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-    .toc-list {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px 20px;
-      font-size: 13.5px;
-    }
-    .toc-list a {
-      color: var(--navy-soft);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .toc-list a:hover { color: var(--green); text-decoration: underline; }
-
-    /* Article Sections */
-    section.essay-sec {
-      margin-bottom: 34px;
-      scroll-margin-top: 76px;
+      color: var(--green);
+      margin-bottom: 4px;
+      display: block;
     }
     h2 {
       margin: 0 0 12px;
       font-size: 22px;
       line-height: 1.25;
+      letter-spacing: -0.015em;
       color: var(--navy);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    h3 {
-      margin: 18px 0 8px;
-      font-size: 16.5px;
-      color: var(--navy-soft);
     }
     p { margin: 0 0 14px; }
-    ul { margin: 8px 0 16px; padding-left: 22px; }
-    li { margin-bottom: 7px; }
+    ul { margin: 8px 0 16px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
 
-    /* Comparison / Principles / Failure Cards */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 18px 0;
+    /* Numbered Hairline Rules (Replaces AI 2x2 Cards) */
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 20px;
+      border-top: 1px solid var(--rule);
     }
-    .compare-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .compare-box.good {
-      border-color: #a7f3d0;
-      background: var(--green-soft);
-    }
-    .compare-box h4 {
-      margin: 0 0 8px;
-      font-size: 14px;
-      color: var(--navy);
-    }
-    .compare-box ol {
+    .rule-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
       margin: 0;
-      padding-left: 18px;
-      font-size: 14px;
-      color: var(--ink-soft);
-    }
-    .compare-box li { margin-bottom: 4px; }
-
-    .principle-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 16px 0;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: baseline;
     }
-    .principle-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+    .rule-list .num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
     }
-    .principle-card strong {
-      display: block;
-      color: var(--navy);
-      font-size: 14.5px;
-      margin-bottom: 4px;
-    }
-    .principle-card span {
-      font-size: 13.8px;
-      color: var(--ink-soft);
-    }
+    .rule-list strong { color: var(--navy); }
 
-    .failure-table {
+    /* Crisp Architectural Tables */
+    .spec-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 16px 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
+      margin: 16px 0 20px;
       font-size: 14px;
+      border-top: 1.5px solid var(--navy);
+      border-bottom: 1.5px solid var(--navy);
     }
-    .failure-table th,
-    .failure-table td {
+    .spec-table th,
+    .spec-table td {
       text-align: left;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--rule);
       vertical-align: top;
     }
-    .failure-table th {
-      background: #f1f5f9;
-      color: var(--navy);
-      font-size: 12.5px;
+    .spec-table th {
+      font-family: var(--mono);
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.55);
     }
-    .failure-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:last-child td { border-bottom: none; }
 
-    /* Visual Color Swatches */
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    /* Restraint Callout */
+    .amber-sample {
       margin: 14px 0 18px;
-    }
-    .swatch {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px 6px 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .swatch-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-    }
-
-    .callout-amber {
+      padding: 11px 14px;
       background: var(--amber-bg);
       color: var(--amber-ink);
-      border: 1px solid #fcd34d;
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 14.5px;
+      border-left: 3px solid #d97706;
+      font-size: 14px;
       font-weight: 500;
-      margin: 16px 0;
     }
 
-    .cta-box {
-      background: var(--navy);
-      color: #f8fafc;
-      border-radius: 14px;
-      padding: 26px 24px;
+    /* Swatch Line */
+    .palette-line {
       display: flex;
       flex-wrap: wrap;
+      gap: 14px;
+      margin: 12px 0 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--soft);
+    }
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .swatch-chip i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    /* End Note (No dark rounded AI CTA box) */
+    .end-links {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--navy);
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-top: 40px;
-    }
-    .cta-box h3 {
-      margin: 0 0 4px;
-      color: #ffffff;
-      font-size: 19px;
-    }
-    .cta-box p {
-      margin: 0;
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-    .cta-actions {
-      display: flex;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 12px;
     }
+    .end-links strong {
+      color: var(--navy);
+      font-size: 15px;
+    }
+    .end-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .end-btns a.primary {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .end-btns a.primary:hover { background: var(--green); }
 
+    /* Footer */
     .footer {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 20px 40px;
+      border-top: 1px solid var(--rule);
+      padding: 16px 20px;
       font-size: 13px;
       color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+    .footer a { text-decoration: none; color: var(--navy); font-weight: 600; }
     .footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 700px) {
-      .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .toc-list, .compare-grid, .principle-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 26px;
+      }
+      .rail {
+        position: static;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 14px;
+      }
+      .rail-nav { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="./index.html" class="brand-link">
-        <span class="brand-badge" aria-hidden="true">F</span>
-        <span>Fauran &middot; UX Case Study</span>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="./index.html" class="crumb">
+        <span class="crumb-dot" aria-hidden="true">F</span>
+        <span>FAURAN / CASE STUDY</span>
       </a>
-      <div class="nav-actions">
-        <a href="../verve-saas-agency-demo/index.html" class="nav-btn ghost">&larr; Portfolio</a>
-        <a href="./index.html" class="nav-btn primary">Open Live Prototype &rarr;</a>
-      </div>
+      <nav class="head-links" aria-label="Case study navigation">
+        <a href="../verve-saas-agency-demo/index.html">Portfolio</a>
+        <a href="./index.html" class="run-link">Open Live Prototype &rarr;</a>
+      </nav>
     </div>
   </header>
 
-  <main class="article-shell">
-    <div class="kicker">PRODUCT DESIGN &amp; FRONTEND CASE STUDY</div>
-    <h1>Fauran: A Browser-First Emergency Delivery Service</h1>
-    <p class="lead">
-      What if booking an urgent city delivery took only a phone number and four taps inside a mobile browser, with no app install and no signup wall?
-    </p>
-
-    <div class="meta-strip">
-      <div>
-        <span class="meta-label">Product</span>
-        <span class="meta-val">Fauran (Mobile Web)</span>
-      </div>
-      <div>
-        <span class="meta-label">My Role</span>
-        <span class="meta-val">Product UX &amp; Frontend</span>
-      </div>
-      <div>
-        <span class="meta-label">Core Promise</span>
-        <span class="meta-val">No App &middot; No Signup</span>
-      </div>
-      <div>
-        <span class="meta-label">Live Build</span>
-        <span class="meta-val">5 Screens + 5 Edge States</span>
-      </div>
-    </div>
-
-    <div class="lang-card">
-      <div class="lang-head">
-        <strong>Quick Concept Note</strong>
-        <div class="lang-pills" role="tablist" aria-label="Summary language">
-          <button type="button" class="lang-pill active" id="btnEn" aria-selected="true">English</button>
-          <button type="button" class="lang-pill" id="btnHi" aria-selected="false">Hinglish</button>
-        </div>
-      </div>
-      <p class="lang-body" id="noteEn">
-        <strong>Fauran</strong> is designed for one stressful moment: an admit card left at home, a missing passport, urgent keys, or a prescription medicine. Instead of forcing an app download and profile setup, it moves a user from pickup/drop to live tracking in four steps, supports WhatsApp-first verification and Receiver Pays UPI, and plans an explicit screen for every failure state.
-      </p>
-      <p class="lang-body hidden" id="noteHi">
-        <strong>Fauran</strong> ek single stressful moment ke liye bana hai: ghar par chhoota exam admit card, zaruri documents, chabi ya dawai. App download aur signup form ke bajay, user sirf phone number aur kuch taps me mobile browser se rider book karta hai — WhatsApp-first verification, Receiver Pays UPI, aur har failure state (OTP na aana, rider na milna, wrong PIN) ke liye clear recovery screen ke saath.
-      </p>
-    </div>
-
-    <nav class="toc" aria-label="Case study sections">
-      <p class="toc-title">Contents</p>
-      <ol class="toc-list">
-        <li><a href="#intro">1. Introduction</a></li>
-        <li><a href="#problem">2. Problem &amp; Opportunity</a></li>
-        <li><a href="#principles">3. Design Principles</a></li>
-        <li><a href="#journey">4. The Customer Journey</a></li>
-        <li><a href="#safety">5. Parcel Safety: Lean &amp; Realistic</a></li>
-        <li><a href="#failures">6. Designing for Failure</a></li>
-        <li><a href="#browser">7. Working Within the Browser</a></li>
-        <li><a href="#privacy">8. Privacy &amp; Data Minimisation</a></li>
-        <li><a href="#tradeoffs">9. Scope &amp; Deliberate Trade-offs</a></li>
-        <li><a href="#screens">10. Prototype Built &amp; Visual Direction</a></li>
-        <li><a href="#metrics">11. Measuring Success</a></li>
-        <li><a href="#conclusion">12. Conclusion</a></li>
-      </ol>
-    </nav>
-
-    <section class="essay-sec" id="intro">
-      <h2>1. Introduction</h2>
-      <p>
-        Some emergencies are small but unforgiving: an exam admit card left on a desk at home, a passport needed across town, or a prescription that must reach a parent within the hour. In these moments people are stressed, short on time, and unwilling to learn anything new. Yet the tools available ask for the opposite: an app download, a full account setup, and a menu of unrelated services.
-      </p>
-      <p>
-        <strong>Fauran</strong> is a browser-first product concept built specifically for this single moment. A person opens a link, enters where the item is and where it must go, verifies a phone number, pays digitally, and watches a verified rider carry it across the city. Nothing is installed and no account is created upfront. The product is deliberately narrow: small, urgent items moved by two-wheeler, for people who cannot afford to lose a minute.
-      </p>
-    </section>
-
-    <section class="essay-sec" id="problem">
-      <h2>2. Problem and Opportunity</h2>
-      <p>
-        Established courier and hyperlocal services such as Porter, Borzo, Rapido, and Uber Connect are built for broad daily usage, from business shipments to routine errands, and generally expect a native app install and registered user profile. That works well for planned or repeat deliveries, but adds heavy friction during a one-time panic.
-      </p>
-      <div class="compare-grid">
-        <div class="compare-box">
-          <h4>Typical Native Delivery App Flow</h4>
-          <ol>
-            <li>Search store &amp; download 60–120 MB app</li>
-            <li>Create account (name, email, OTP)</li>
-            <li>Dismiss promos &amp; choose vehicle category</li>
-            <li>Grant contacts/location permissions</li>
-            <li>Finally enter pickup &amp; drop</li>
-          </ol>
-        </div>
-        <div class="compare-box good">
-          <h4>Fauran Mobile-Browser Flow</h4>
-          <ol>
-            <li>Open URL &amp; pick pickup, drop + item template</li>
-            <li>Select urgency tier with fixed upfront price</li>
-            <li>Verify phone via WhatsApp (no typing) or OTP</li>
-            <li>Pay via UPI / Receiver Pays &rarr; live tracking link</li>
-          </ol>
-        </div>
-      </div>
-      <p>
-        The opportunity is not to out-feature established logistics apps, but to out-simplify them in one high-stress situation. By staying strictly focused on urgent deliveries, Fauran protects its simplicity as its core identity.
-      </p>
-    </section>
-
-    <section class="essay-sec" id="principles">
-      <h2>3. Design Principles</h2>
-      <p>Four principles guide every layout, interaction, and line of microcopy across the prototype:</p>
-      <div class="principle-grid">
-        <div class="principle-card">
-          <strong>1. Speed over completeness</strong>
-          <span>Ask only for what dispatch strictly needs upfront (route + phone), and ask for optional profile/receipt details after delivery.</span>
-        </div>
-        <div class="principle-card">
-          <strong>2. Trust under stress</strong>
-          <span>Total price, rider identity, safety declaration, and proof of handover remain visible without digging through menus.</span>
-        </div>
-        <div class="principle-card">
-          <strong>3. Plan for failure</strong>
-          <span>Codes will fail, riders will decline, and browsers will lose state when switching apps — every failure gets a dedicated screen.</span>
-        </div>
-        <div class="principle-card">
-          <strong>4. Calm language</strong>
-          <span>Short, declarative sentences and restrained colour replace alarming warnings because stressed people read less and make more errors.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="essay-sec" id="journey">
-      <h2>4. The Customer Journey</h2>
-      <p><strong>Booking.</strong> One clear task on the first screen: pickup, drop, and what is being sent, chosen from plain templates such as <em>Urgent document</em>, <em>Essential item</em>, <em>Medicine</em>, and <em>Keys &amp; handover</em>.</p>
-      <p><strong>Urgency tiers and transparent pricing.</strong> The user picks between <em>Now (15 to 30 mins)</em>, <em>Within 1 hour</em>, and <em>Today</em>, with each fixed price shown before booking. The working assumption (to validate with real riders) is that the priority fee goes directly to the rider answering an urgent call immediately — never dynamic demand-surge surprises mid-checkout.</p>
-      <p><strong>WhatsApp-first verification.</strong> Login uses a phone number only. Verification starts on WhatsApp — either with a code or by sending a pre-written message that verifies the number without typing. If WhatsApp is unavailable, an SMS code follows, then a voice-call code. A persistent <em>Waiting for verification</em> state stays on screen with visible fallback buttons so a user switching back from WhatsApp on a slow phone is never stuck.</p>
-      <p><strong>Prepaid payment &amp; Receiver Pays UPI.</strong> Payment is prepaid via UPI intent, QR, or card. Cash is excluded because collecting money at unknown drop points raises theft risk and slows handover. Because emergencies often split two people — such as a student waiting outside an exam hall and a parent at home — the sender can toggle <strong>Receiver pays</strong> to send a one-tap payment link directly to the receiver on WhatsApp.</p>
-      <p><strong>Tracking &amp; post-delivery wrap-up.</strong> Immediately after verification and payment, the live tracking link is sent to both sender and receiver on WhatsApp (never before the number is verified). If Chrome is killed in the background during UPI payment, tapping the WhatsApp link restores the exact booking state. At drop-off, the receiver shares a 4-digit PIN, the sender rates the rider, and only then does Fauran optionally ask for a name or saved address.</p>
-    </section>
-
-    <section class="essay-sec" id="safety">
-      <h2>5. Parcel Safety: Lean and Realistic</h2>
-      <p>
-        Before paying, the sender checks a short declaration confirming the item contains no cash, alcohol, or prohibited goods alongside a clear allowed-items sheet. The sender uses their own envelope or pouch; at pickup the rider photographs the closed package, and at drop-off the receiver provides the 4-digit PIN. This creates a timestamped photo-and-PIN record on both ends without slowing down dispatch.
-      </p>
-      <p>
-        An earlier concept for a mandatory QR-coded tamper-evident packet carried by every rider was deliberately demoted to an <strong>optional paid add-on</strong> (+₹25 pouch). Making custom hardware mandatory would create rider stock, sizing, and cost overhead and prevent basic visual confirmation of legal contents. Any real commercial rollout would still require legal and insurance review before launch, stated openly here.
-      </p>
-    </section>
-
-    <section class="essay-sec" id="failures">
-      <h2>6. Designing for Failure</h2>
-      <p>
-        In an emergency product, trust is won or lost when something goes wrong. Rather than generic error toasts, Fauran designs calm recovery states for all five high-frequency mobile failures (interactive inside the live prototype):
-      </p>
-      <table class="failure-table">
-        <thead>
-          <tr>
-            <th>Failure / Edge Case</th>
-            <th>What Happened</th>
-            <th>Designed Recovery Path</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>WhatsApp Return Interrupted</strong></td>
-            <td>Low-RAM Android kills browser tab while user opens WhatsApp.</td>
-            <td>Persistent waiting state preserves draft + offers instant SMS/Voice OTP fallback or session restore link.</td>
-          </tr>
-          <tr>
-            <td><strong>UPI App Switch Pending</strong></td>
-            <td>User switches to GPay/PhonePe and returns before bank webhook settles.</td>
-            <td>Calm amber hold banner explains status without double-charging and offers card fallback.</td>
-          </tr>
-          <tr>
-            <td><strong>No Rider Nearby</strong></td>
-            <td>Zero nearby two-wheelers accept within initial search radius.</td>
-            <td>Honest message offers two clear choices: widen search to <em>3 km (Free)</em> or add an optional user-chosen <em>+₹30 Priority Boost</em>.</td>
-          </tr>
-          <tr>
-            <td><strong>Wrong Delivery PIN</strong></td>
-            <td>Receiver enters wrong 4-digit PIN under pressure at drop-off.</td>
-            <td>Tracks remaining calm retries plus a 1-tap verified receiver call/support route.</td>
-          </tr>
-          <tr>
-            <td><strong>Cancel Booking</strong></td>
-            <td>User resolves issue manually or wants to cancel mid-dispatch.</td>
-            <td>Shows exact rupee refund rule upfront before confirming cancellation.</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="callout-amber">
-        Visual Contrast Rule: On amber hold/warning banners (#FEF3C7), Fauran strictly pairs dark ink text (#451A03) so warnings stay calm and WCAG-readable — never alarming bright red.
-      </div>
-    </section>
-
-    <section class="essay-sec" id="browser">
-      <h2>7. Working Within the Browser</h2>
-      <p>
-        A mobile-first Progressive Web App (PWA) serves as the foundation: fast over weak cellular networks, installable only if a user wants it later, and instantly usable from any link. GPS location permission can be denied without breaking the flow because address search works as a full manual fallback. Since browsers throttle background tabs and lack reliable native push without permission prompts, key milestones mirror over WhatsApp/SMS links and the live tracking screen refreshes immediately on tab focus.
-      </p>
-    </section>
-
-    <section class="essay-sec" id="privacy">
-      <h2>8. Privacy and Data Minimisation</h2>
-      <p>
-        Collecting only a phone number and route upfront honours strict data minimisation: ask for no more than dispatch requires, only when required. Automatic name lookup from phone numbers was deliberately rejected because India's caller-name display applies to incoming calls and silent third-party lookups conflict with user consent principles under privacy law.
-      </p>
-    </section>
-
-    <section class="essay-sec" id="tradeoffs">
-      <h2>9. Scope and Deliberate Trade-offs</h2>
-      <ul>
-        <li><strong>Two-wheelers only for V1:</strong> Small urgent packets move fastest through city traffic on bikes; larger vehicles can follow later.</li>
-        <li><strong>Customer experience first:</strong> Riders need a dedicated lightweight accept/location flow in production, while this portfolio project focuses deeply on the stressed sender &amp; receiver experience.</li>
-        <li><strong>Rejected ideas documented:</strong> Cash on delivery, mandatory open-box rider checks, mandatory sealed QR packets, and voice booking were consciously excluded or deferred to V2 so V1 stays fast, safe, and feasible.</li>
+  <div class="shell">
+    <aside class="rail" aria-label="Project specifications">
+      <div class="rail-code">CASE NOTE &middot; 2026</div>
+      <ul class="spec-list">
+        <li><span>Scope</span><strong>Mobile Web (Bikes)</strong></li>
+        <li><span>My Role</span><strong>Product UX &amp; Code</strong></li>
+        <li><span>Entry</span><strong>Phone Only, No App</strong></li>
+        <li><span>Shipped</span><strong>5 Screens + 5 Edge States</strong></li>
       </ul>
-    </section>
 
-    <section class="essay-sec" id="screens">
-      <h2>10. Live Prototype Built &amp; Visual Direction</h2>
-      <p>
-        The live interactive prototype brings the core customer journey and edge-case architecture into an authentic mobile-browser frame (<code>fauran.in</code>) paired with a side-by-side failure simulator:
+      <nav class="rail-nav" aria-label="Section index">
+        <a href="#sec-moment"><em>01</em> The Moment &amp; Friction</a>
+        <a href="#sec-flow"><em>02</em> Four-Step Journey</a>
+        <a href="#sec-safety"><em>03</em> Parcel Safety</a>
+        <a href="#sec-failure"><em>04</em> Designing for Failure</a>
+        <a href="#sec-scope"><em>05</em> Browser &amp; Scope Limits</a>
+        <a href="#sec-built"><em>06</em> Prototype &amp; Metrics</a>
+      </nav>
+    </aside>
+
+    <article class="essay">
+      <h1>Fauran: Urgent delivery without downloading an app</h1>
+      <p class="subtitle">
+        An exam admit card left on a desk at home. A missing passport across town. A prescription that has to reach a parent within the hour. Fauran shrinks urgent courier booking down to a phone number and four taps inside a mobile browser.
       </p>
-      <ul>
-        <li><strong>Built &amp; Interactive Today:</strong> 5 core flow screens (<em>Book</em>, <em>Verify</em> with persistent WhatsApp wait state, <em>Review &amp; Pay</em> with Receiver Pays UPI, <em>Live Track</em>, <em>Delivered</em> with 4-digit PIN + post-delivery optional profile) plus all <strong>5 failure &amp; edge-case simulators</strong> and an <em>Allowed Items</em> sheet.</li>
-        <li><strong>Planned Next (18-Screen Production Map):</strong> Dedicated standalone failure views (<em>OTP Error</em>, <em>Payment Failed</em>, <em>Receiver Tracking</em>), optional sealed-pouch dispute flow, <em>Booking History &amp; Receipts</em>, <em>Help &amp; Complaints</em>, and tablet/desktop breakpoints.</li>
-      </ul>
-      <div class="swatch-row" aria-label="Fauran visual colour palette">
-        <span class="swatch"><span class="swatch-dot" style="background:#0F1F38;"></span>Deep Navy (#0F1F38) — Structure</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#15805A;"></span>Calm Green (#15805A) — Primary Actions</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#FEF3C7;"></span>Warm Amber (#FEF3C7) — Pending Hold</span>
-        <span class="swatch"><span class="swatch-dot" style="background:#DC2626;"></span>Alert Red (#DC2626) — Real Errors Only</span>
+
+      <div class="lang-row">
+        <span>NOTE LANGUAGE:</span>
+        <button type="button" class="lang-btn active" id="btnEn" aria-pressed="true">English</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" id="btnHi" aria-pressed="false">Hinglish Summary</button>
       </div>
-    </section>
 
-    <section class="essay-sec" id="metrics">
-      <h2>11. Measuring Success (Proposed Product Metrics)</h2>
-      <p>Because this is an independent UX and frontend concept rather than a launched logistics fleet, these metrics define how a live rollout would be evaluated:</p>
-      <ul>
-        <li><strong>Time to book:</strong> Target under 60 seconds from opening the link to payment confirmation.</li>
-        <li><strong>Primary-channel completion rate:</strong> Share of bookings verifying via WhatsApp without needing SMS/voice fallbacks.</li>
-        <li><strong>First-minute rider acceptance rate:</strong> Validating whether fixed priority tier fees attract immediate two-wheeler pickups.</li>
-        <li><strong>Handover disputes &amp; repeat emergencies:</strong> Disputes per 100 deliveries and return rate during future urgent needs.</li>
-      </ul>
-    </section>
-
-    <section class="essay-sec" id="conclusion">
-      <h2>12. Conclusion</h2>
-      <p>
-        <strong>Fauran</strong> takes a familiar hyperlocal delivery workflow and rebuilds it around one stressful human moment. Its real strength as a portfolio project is judgement rather than decoration: choosing a narrow scope, replacing surge and cash with transparent upfront pricing and Receiver Pays UPI, keeping parcel safety lean, and designing an explicit answer for every failure path.
+      <p class="hinglish-note hidden" id="noteHi">
+        <strong>Hinglish Summary:</strong> Emergency me logon ke paas app download karne, account banane aur options compare karne ka time nahi hota. Fauran ek mobile-first website hai jahan user sirf phone number aur kuch taps me bike rider book karta hai: WhatsApp-first verification, Receiver Pays UPI (jahan saamne wala bhi pay kar sake), aur har failure state (OTP na aana, rider na milna, wrong PIN) ke liye clear recovery screen ke saath.
       </p>
-    </section>
 
-    <div class="cta-box">
-      <div>
-        <h3>Experience the Interactive Prototype</h3>
-        <p>Walk through all 5 mobile-browser screens or trigger any of the 5 failure states yourself.</p>
+      <figure class="proto-shot">
+        <img src="../previews/fauran-preview.png" alt="Fauran mobile-browser prototype showing Live Track screen alongside the 5 failure-state simulators" width="1200" height="800" />
+        <figcaption>
+          <span>Live mobile-browser prototype (<code>fauran.in</code>) paired with the side-by-side edge-case simulator.</span>
+          <a href="./index.html">Try interactive build &rarr;</a>
+        </figcaption>
+      </figure>
+
+      <section class="chapter" id="sec-moment">
+        <span class="chapter-tag">01 / PROBLEM &amp; PRINCIPLES</span>
+        <h2>Built for one stressful moment</h2>
+        <p>
+          General logistics apps such as Porter, Borzo, Rapido, and Uber Connect are built for planned errands and business dispatches, so they expect a 60–120 MB app install, a full account profile, and vehicle menus. In a one-time emergency, every extra step means a missed deadline.
+        </p>
+        <p>
+          The goal here is not to out-feature general delivery platforms, but to strip everything down around one urgent use case: small items moved across town by two-wheeler. Four rules shaped every screen:
+        </p>
+
+        <ol class="rule-list">
+          <li>
+            <span class="num">01</span>
+            <div><strong>Speed over completeness:</strong> Ask only for pickup, drop, and phone number upfront. Ask for optional name, email, and saved addresses only after handover.</div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div><strong>Trust under stress:</strong> Show fixed price, rider photo, safety declaration, and handover PIN openly instead of hiding them inside menus.</div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div><strong>Plan for failure:</strong> SMS codes fail, nearby riders decline, and low-memory Android phones kill Chrome during app switches. Every failure needs its own screen.</div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div><strong>Calm language:</strong> Stressed users read less and misclick more, so instructions stay short and amber/red are reserved strictly for real holds and errors.</div>
+          </li>
+        </ol>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Typical Delivery App</th>
+              <th>Fauran Browser Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Install app from Play Store / App Store</td>
+              <td>1. Open link directly in Chrome / Safari</td>
+            </tr>
+            <tr>
+              <td>2. Full signup (name, email, OTP) + promo popups</td>
+              <td>2. Enter pickup, drop + plain item template (Document, Medicine, Keys)</td>
+            </tr>
+            <tr>
+              <td>3. Dynamic surge pricing + cash collection friction</td>
+              <td>3. Pick urgency tier (<em>Now</em>, <em>1 hr</em>, <em>Today</em>) with fixed upfront fare</td>
+            </tr>
+            <tr>
+              <td>4. Multiple screens before sharing tracking</td>
+              <td>4. WhatsApp-first verify &amp; UPI / Receiver Pays &rarr; instant live link</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="chapter" id="sec-flow">
+        <span class="chapter-tag">02 / CUSTOMER JOURNEY</span>
+        <h2>How the four-step flow works</h2>
+        <p>
+          <strong>Booking &amp; fixed urgency pricing.</strong> Screen 1 has a single task: pickup, drop, and what is being moved (chosen from plain presets like <em>Urgent document</em>, <em>Medicine</em>, or <em>Keys</em>). The user chooses <em>Now (15–30 mins)</em>, <em>Within 1 hour</em>, or <em>Today</em> with all prices shown upfront. The working assumption (to validate with riders) is that the <em>Now</em> fee goes to the rider who answers immediately, rather than charging unpredictable demand surge.
+        </p>
+        <p>
+          <strong>WhatsApp-first verification.</strong> Delayed SMS OTPs can block an emergency, so verification starts on WhatsApp: tapping once opens a pre-filled WhatsApp message that verifies the phone number without typing a code. A persistent <em>Waiting for verification</em> screen stays open with visible SMS and voice-call fallback buttons so slow phones never lose their session.
+        </p>
+        <p>
+          <strong>Prepaid UPI &amp; Receiver Pays.</strong> Cash is excluded on purpose because collecting money at unfamiliar stops increases theft risk and slows drop-off. Emergencies often involve two separate people (a student waiting outside an exam hall and a parent at home), so the sender can switch on <strong>Receiver pays</strong> to send a one-tap UPI payment link directly to the receiver on WhatsApp.
+        </p>
+        <p>
+          <strong>Live tracking &amp; post-delivery cleanup.</strong> Only after verification and payment does Fauran send the live tracking link to both sender and receiver on WhatsApp. If Android closes Chrome while the user is inside GPay or PhonePe, tapping the WhatsApp link restores the exact booking. At drop-off, the receiver gives a 4-digit PIN, the sender rates the rider, and only then does the screen offer optional fields for name, email receipt, and saved addresses.
+        </p>
+      </section>
+
+      <section class="chapter" id="sec-safety">
+        <span class="chapter-tag">03 / PARCEL SAFETY</span>
+        <h2>Lean handover safety instead of heavy hardware</h2>
+        <p>
+          Before paying, the sender checks a clear prohibited-items declaration (no cash, alcohol, or restricted goods). Senders pack the item in their own envelope or pouch. At pickup, the rider takes a photo of the closed parcel, and at drop-off the receiver shares the 4-digit PIN. This creates a timestamped photo-and-PIN audit trail on both ends without slowing down dispatch.
+        </p>
+        <p>
+          An earlier idea for a mandatory QR-coded tamper-evident packet carried by every rider was demoted to an <strong>optional +₹25 add-on</strong>. Making custom pouches mandatory adds rider inventory, sizing, and cost headaches and prevents basic visual confirmation. Any commercial rollout would still require legal and insurance review.
+        </p>
+      </section>
+
+      <section class="chapter" id="sec-failure">
+        <span class="chapter-tag">04 / EDGE CASES</span>
+        <h2>Designing for failure</h2>
+        <p>
+          Most prototypes stop at the happy path. Because emergency bookings happen on weak networks and low-RAM phones, Fauran treats five breakdown scenarios as first-class screens inside the live prototype:
+        </p>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Failure State</th>
+              <th>Trigger</th>
+              <th>Designed Recovery</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WhatsApp Return Interrupted</strong></td>
+              <td>Phone kills Chrome while user switches to WhatsApp.</td>
+              <td>Session stays alive on server/link; instant SMS &amp; Voice OTP fallbacks shown onscreen.</td>
+            </tr>
+            <tr>
+              <td><strong>UPI App Switch Pending</strong></td>
+              <td>User returns from GPay/PhonePe before payment webhook clears.</td>
+              <td>Calm amber hold state explains status without double-paying, plus card fallback.</td>
+            </tr>
+            <tr>
+              <td><strong>No Rider Found Nearby</strong></td>
+              <td>Zero two-wheelers accept within the 1.5 km search ring.</td>
+              <td>Honest choice: widen search to <em>3 km (Free)</em> or add an optional <em>+₹30 Priority Boost</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Wrong Delivery PIN</strong></td>
+              <td>Stressed receiver mistypes the 4-digit code at drop-off.</td>
+              <td>Tracks remaining retries alongside a 1-tap verified receiver call/support route.</td>
+            </tr>
+            <tr>
+              <td><strong>Cancel Booking</strong></td>
+              <td>User resolves the emergency themselves mid-search.</td>
+              <td>Displays exact rupee refund rule clearly before confirming cancellation.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="amber-sample">
+          Contrast detail: Warning/hold states use warm amber (#FEF3C7) paired strictly with dark brown ink (#451A03) so pending waits stay readable and calm rather than triggering panic.
+        </div>
+      </section>
+
+      <section class="chapter" id="sec-scope">
+        <span class="chapter-tag">05 / BROWSER &amp; PRIVACY TRADE-OFFS</span>
+        <h2>Working within browser limits</h2>
+        <p>
+          A Progressive Web App keeps the initial load tiny over 4G and lets users fall back to manual address search if they deny GPS permission. Because mobile browsers pause background tabs and block silent notifications without permission, status updates mirror to WhatsApp/SMS links and the tracking screen refreshes immediately on tab focus.
+        </p>
+        <ul>
+          <li><strong>No automatic name lookup:</strong> Rejected pulling user names from phone numbers upfront because India's caller-name display applies to incoming calls and silent third-party lookups raise privacy consent issues.</li>
+          <li><strong>Bikes only for V1:</strong> Small urgent packets move fastest through traffic on two-wheelers; larger vehicles wait for V2.</li>
+          <li><strong>Deferred features:</strong> Voice booking (useful for panicked users who struggle to type) and a standalone rider acceptance app are mapped for V2 while this case study centres on the customer journey.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="sec-built">
+        <span class="chapter-tag">06 / PROTOTYPE BUILT &amp; NEXT</span>
+        <h2>What is live today</h2>
+        <p>
+          The interactive build pairs the mobile-browser frame (<code>fauran.in</code>) with a control rail so recruiters and reviewers can jump directly to any of the 5 core screens (<em>Book</em>, <em>Verify</em>, <em>Review &amp; Pay</em>, <em>Live Track</em>, <em>Delivered</em>) or trigger all 5 failure states live. Production expansion maps 18 screens including standalone OTP/payment error states, booking receipts, and a lightweight rider web view.
+        </p>
+
+        <div class="palette-line" aria-label="Colour tokens">
+          <span class="swatch-chip"><i style="background:#0F1F38;"></i>#0F1F38 Structure</span>
+          <span class="swatch-chip"><i style="background:#15805A;"></i>#15805A Primary Action</span>
+          <span class="swatch-chip"><i style="background:#FEF3C7;"></i>#FEF3C7 Calm Hold</span>
+          <span class="swatch-chip"><i style="background:#DC2626;"></i>#DC2626 Error Only</span>
+        </div>
+
+        <p>
+          <strong>Proposed rollout metrics</strong> (targets for a live pilot, not simulated results): under 60s time-to-book, WhatsApp primary-verification completion rate without SMS fallback, first-minute rider acceptance rate on <em>Now</em> pricing, and handover disputes per 100 drops.
+        </p>
+      </section>
+
+      <div class="end-links">
+        <strong>Test every screen and failure state yourself</strong>
+        <div class="end-btns">
+          <a href="../verve-saas-agency-demo/index.html">Back to Portfolio</a>
+          <a href="./index.html" class="primary">Launch Fauran Prototype &rarr;</a>
+        </div>
       </div>
-      <div class="cta-actions">
-        <a href="./index.html" class="nav-btn primary">Launch Fauran Prototype &rarr;</a>
-        <a href="../verve-saas-agency-demo/index.html" class="nav-btn ghost">Back to Portfolio</a>
-      </div>
-    </div>
-  </main>
+    </article>
+  </div>
 
   <footer class="footer">
-    <span>&copy; 2026 Rohit Chauhan &middot; Fauran UX Case Study</span>
-    <a href="https://github.com/realrohitchauhan/uiux-frontend-portfolio" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+    <div class="footer-inner">
+      <span>Rohit Chauhan &middot; Fauran UX &amp; Frontend Case Study</span>
+      <a href="https://github.com/realrohitchauhan/uiux-frontend-portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
   </footer>
 
   <script>
     const btnEn = document.getElementById('btnEn');
     const btnHi = document.getElementById('btnHi');
-    const noteEn = document.getElementById('noteEn');
     const noteHi = document.getElementById('noteHi');
 
     btnEn.addEventListener('click', () => {
       btnEn.classList.add('active');
       btnHi.classList.remove('active');
-      btnEn.setAttribute('aria-selected', 'true');
-      btnHi.setAttribute('aria-selected', 'false');
-      noteEn.classList.remove('hidden');
+      btnEn.setAttribute('aria-pressed', 'true');
+      btnHi.setAttribute('aria-pressed', 'false');
       noteHi.classList.add('hidden');
     });
 
     btnHi.addEventListener('click', () => {
       btnHi.classList.add('active');
       btnEn.classList.remove('active');
-      btnHi.setAttribute('aria-selected', 'true');
-      btnEn.setAttribute('aria-selected', 'false');
+      btnHi.setAttribute('aria-pressed', 'true');
+      btnEn.setAttribute('aria-pressed', 'false');
       noteHi.classList.remove('hidden');
-      noteEn.classList.add('hidden');
     });
   </script>
 </body>
