@@ -247,7 +247,8 @@ function initSizeFinder() {
     // Convert cm + width adjustment to UK size
     let baseUk = Math.round((cm - 20.5) * 1.35 * 2) / 2;
     baseUk = Math.max(6, Math.min(11, Math.round(baseUk)));
-    if (state.footWidth === 'wide' && baseUk < 11 && cm >= 25.5) {
+    const sizedUp = state.footWidth === 'wide' && baseUk < 11 && cm >= 25.5;
+    if (sizedUp) {
       baseUk += 1;
     }
 
@@ -257,7 +258,9 @@ function initSizeFinder() {
     recBig.textContent = `UK ${baseUk} • EU ${eu} • US ${us}`;
     adviceEl.textContent =
       state.footWidth === 'wide'
-        ? 'Sized up +1 UK for comfortable wide-forefoot toe splay.'
+        ? sizedUp
+          ? 'Sized up +1 UK for comfortable wide-forefoot toe splay.'
+          : 'Wide fit: no size change for this length.'
         : state.footWidth === 'narrow'
           ? 'Snug midfoot lock recommended—cinch laces at top eyelet.'
           : 'True to size fit with 6mm natural front allowance.';

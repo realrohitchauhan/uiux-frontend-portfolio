@@ -15,8 +15,8 @@ const CLINIC_CONFIG = {
   doctorBio: 'Lead Aesthetic Dentist • 10+ Yrs Exp',
   address: 'Suite 204, Pali Hill Road, Bandra West, Mumbai 400050',
   timings: 'Mon–Sat: 10:00 AM – 8:30 PM | Sun: 10:30 AM – 3:00 PM',
-  phoneDisplay: '+91 98765 43210',
-  whatsappNumber: '919876543210', // Country code + 10-digit number (no + or spaces)
+  phoneDisplay: '+91 00000 00000',
+  whatsappNumber: '910000000000', // Country code + 10-digit number (no + or spaces)
   mapLabel: "Opposite Gold's Gym, Pali Hill",
   mapsUrl: 'https://maps.google.com/?q=Bandra+West+Mumbai',
 
@@ -172,9 +172,16 @@ function initBookingForm() {
         if (!res.ok) throw new Error('Submission failed');
       }
 
+      if (!CLINIC_CONFIG.web3FormsKey) {
+        statusEl.classList.add('success');
+        statusEl.textContent = 'Demo only: nothing was sent or booked.';
+        form.reset();
+        return;
+      }
+
       statusEl.classList.add('success');
       statusEl.innerHTML = `
-        <strong>Slot request received for ${name}!</strong>
+        <strong>Slot request received for ${escapeHtml(name)}!</strong>
         Our front desk will text shortly, or you can
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color: #0e7c55; font-weight: 700; text-decoration: underline;">
           confirm instantly on WhatsApp
@@ -197,3 +204,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initTreatmentSelectors();
   initBookingForm();
 });
+
+// Demo guard: sample phone and WhatsApp links never open a real number.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  alert('Demo only: this is a sample template. No call or WhatsApp message is made.');
+}, true);
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}

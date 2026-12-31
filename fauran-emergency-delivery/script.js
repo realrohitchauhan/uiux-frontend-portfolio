@@ -344,3 +344,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initInspectorControls();
   goToScreen('book');
 });
+
+// Demo guard: sample phone and WhatsApp links never open a real number.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  alert('Demo only: this is a sample template. No call or WhatsApp message is made.');
+}, true);

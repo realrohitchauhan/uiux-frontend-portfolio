@@ -12,8 +12,8 @@ const GYM_CONFIG = {
   openHoursBadge: 'OPEN DAILY • 5:00 AM – 11:00 PM',
   address: '2nd Floor, 100 Feet Road, Indiranagar, Bengaluru 560038',
   timings: 'Mon–Sat: 5:00 AM – 11:00 PM | Sun: 7:00 AM – 2:00 PM',
-  phoneDisplay: '+91 98765 43210',
-  whatsappNumber: '919876543210', // Country code + 10-digit number (no + or spaces)
+  phoneDisplay: '+91 00000 00000',
+  whatsappNumber: '910000000000', // Country code + 10-digit number (no + or spaces)
   mapLabel: '100 Feet Road, Near Metro Station',
   mapsUrl: 'https://maps.google.com/?q=Indiranagar+100+Feet+Road+Bengaluru',
 
@@ -166,9 +166,16 @@ function initTrialForm() {
         if (!res.ok) throw new Error('Submission failed');
       }
 
+      if (!GYM_CONFIG.web3FormsKey) {
+        statusEl.classList.add('success');
+        statusEl.textContent = 'Demo only: nothing was sent or booked.';
+        form.reset();
+        return;
+      }
+
       statusEl.classList.add('success');
       statusEl.innerHTML = `
-        <strong>Trial pass reserved for ${name}!</strong>
+        <strong>Trial pass reserved for ${escapeHtml(name)}!</strong>
         Our team will reach out shortly, or you can
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">
           confirm instantly on WhatsApp
@@ -191,3 +198,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlanSelectors();
   initTrialForm();
 });
+
+// Demo guard: sample phone and WhatsApp links never open a real number.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  alert('Demo only: this is a sample template. No call or WhatsApp message is made.');
+}, true);
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}

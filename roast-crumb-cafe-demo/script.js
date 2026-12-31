@@ -12,8 +12,8 @@ const CAFE_CONFIG = {
   hoursBadge: 'OPEN DAILY • 8:00 AM – 11:00 PM',
   address: 'Lane 7, Koregaon Park, Pune 411001',
   timings: 'Open Daily: 8:00 AM – 11:00 PM',
-  phoneDisplay: '+91 98765 43210',
-  whatsappNumber: '919876543210', // Country code + 10-digit number (no + or spaces)
+  phoneDisplay: '+91 00000 00000',
+  whatsappNumber: '910000000000', // Country code + 10-digit number (no + or spaces)
   mapLabel: 'Opposite Oakwood Park, Lane 7',
   mapsUrl: 'https://maps.google.com/?q=Koregaon+Park+Pune',
 
@@ -172,9 +172,16 @@ function initReserveForm() {
         if (!res.ok) throw new Error('Submission failed');
       }
 
+      if (!CAFE_CONFIG.web3FormsKey) {
+        statusEl.classList.add('success');
+        statusEl.textContent = 'Demo only: nothing was sent or booked.';
+        form.reset();
+        return;
+      }
+
       statusEl.classList.add('success');
       statusEl.innerHTML = `
-        <strong>Table request noted for ${name} (${guests})!</strong>
+        <strong>Table request noted for ${escapeHtml(name)} (${escapeHtml(guests)})!</strong>
         We’ll confirm shortly, or you can
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color: #1f5c3a; font-weight: 700; text-decoration: underline;">
           confirm instantly on WhatsApp
@@ -197,3 +204,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initMenuFilters();
   initReserveForm();
 });
+
+// Demo guard: sample phone and WhatsApp links never open a real number.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  alert('Demo only: this is a sample template. No call or WhatsApp message is made.');
+}, true);
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}

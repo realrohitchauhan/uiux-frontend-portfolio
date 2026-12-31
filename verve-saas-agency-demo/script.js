@@ -22,12 +22,56 @@ const AGENCY_CONFIG = {
 
 /**
  * ============================================================
- * ALL 9 LIVE PORTFOLIO PROJECTS
+ * ALL 13 PORTFOLIO PROJECTS
  * Update `liveUrl` once you deploy each project on Cloudflare Pages!
  * (Relative paths `../folder/index.html` work automatically locally.)
  * ============================================================
  */
 const PORTFOLIO_PROJECTS = [
+  {
+    title: 'PDF-UA X-Ray — PDF Accessibility Checker',
+    category: 'tools',
+    badge: 'BROWSER APP',
+    audience: 'For Recruiters & Product Teams',
+    bannerStyle: 'linear-gradient(135deg, #0F172A, #0F766E); color: #ECFDF5;',
+    pitch: 'Checks PDF accessibility (PDF/UA-1) in the browser, with a tag tree, page overlays and quick fixes. Files are not uploaded.',
+    tags: ['Accessibility','TypeScript','Web Worker'],
+    liveUrl: 'https://pdf-ua-xray.pages.dev/',
+    linkLabel: 'Open Live App'
+  },
+  {
+    title: 'OpenEN16931 — E-Invoice Validator',
+    category: 'tools',
+    badge: 'BROWSER APP',
+    audience: 'For Recruiters & Product Teams',
+    bannerStyle: 'linear-gradient(135deg, #0F172A, #0F766E); color: #ECFDF5;',
+    pitch: 'Validates and previews EU e-invoices (UBL and CII XML) in the browser. Beta pre-check of EN 16931 rules.',
+    tags: ['XML Parser','React','Tests'],
+    liveUrl: 'https://openen16931-studio.pages.dev/',
+    linkLabel: 'Open Live App'
+  },
+  {
+    title: 'ODD PAGE — Private PDF Toolkit',
+    category: 'tools',
+    badge: 'BROWSER APP',
+    audience: 'For Recruiters & Product Teams',
+    bannerStyle: 'linear-gradient(135deg, #0F172A, #0F766E); color: #ECFDF5;',
+    pitch: 'Merge, compress to a target KB and redact PDFs without uploading them.',
+    tags: ['PDF','Offline','Vanilla JS'],
+    liveUrl: 'https://realrohitchauhan.github.io/odd-page/',
+    linkLabel: 'Open Live App'
+  },
+  {
+    title: 'OpenBatteryPass — EU Battery Passport Builder',
+    category: 'tools',
+    badge: 'BROWSER APP',
+    audience: 'For Recruiters & Product Teams',
+    bannerStyle: 'linear-gradient(135deg, #0F172A, #0F766E); color: #ECFDF5;',
+    pitch: 'Turns battery data or CSV files into validated static passport pages and QR labels.',
+    tags: ['Validator','CSV Import','i18n'],
+    liveUrl: 'https://openbatterypass-studio.pages.dev',
+    linkLabel: 'Open Live App'
+  },
   {
     title: 'Fauran — Browser-First Emergency Delivery',
     category: 'ux',
@@ -77,7 +121,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'IronPulse — Gym & Fitness Studio',
     category: 'local',
     badge: 'LOCAL BUSINESS • HIGH CONVERTING',
-    audience: 'Pitch to Local Gyms (₹3k–₹6k)',
+    audience: 'For Local Gyms',
     bannerStyle: 'linear-gradient(135deg, #0B0D10, #3F4D12); color: #C8F135;',
     pitch:
       'Bold athletic gym website built to convert local visitors into 3-day free trial leads with ₹ membership tiers, transformation proof, and instant pre-filled WhatsApp booking.',
@@ -88,7 +132,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'AuraSmile — Gen-Z Dental Studio',
     category: 'local',
     badge: 'GEN-Z HEALTHCARE • BENTO UI',
-    audience: 'Pitch to Dental Clinics (₹4k–₹8k)',
+    audience: 'For Dental Clinics',
     bannerStyle: 'linear-gradient(135deg, #0D2520, #19C783); color: #FFFFFF;',
     pitch:
       'Calm mint-and-ivory clinic experience replacing boring hospital templates with a Bento treatment grid, transparent ₹ packages, and 30-second slot booking.',
@@ -99,7 +143,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Roast & Crumb — Specialty Cafe & Bakery',
     category: 'local',
     badge: 'HOSPITALITY • EDITORIAL',
-    audience: 'Pitch to Cafes & Bakeries (₹3k–₹6k)',
+    audience: 'For Cafes & Bakeries',
     bannerStyle: 'linear-gradient(135deg, #241711, #C86D3B); color: #FBF7F2;',
     pitch:
       'Warm espresso editorial cafe showcase featuring an interactive filterable menu (`Coffee`, `Bakes`, `Plates`), remote-work perks, catering boxes, and table reservations.',
@@ -110,7 +154,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Skyline Residences — Luxury Real Estate',
     category: 'local',
     badge: 'REAL ESTATE • RERA LAUNCH',
-    audience: 'Pitch to Builders & Brokers (₹6k–₹12k)',
+    audience: 'For Builders & Brokers',
     bannerStyle: 'linear-gradient(135deg, #0F172A, #9E7736); color: #FAF8F5;',
     pitch:
       'High-trust residential tower showcase with RERA badge, interactive 2/3/4 BHK unit filters, lifestyle amenities, and brochure + site-visit lead capture.',
@@ -201,7 +245,7 @@ function renderPortfolioProjects(filter = 'all') {
       <article class="work-card">
         <div class="work-banner" style="background: ${proj.bannerStyle}">
           <span>${proj.badge}</span>
-          <span>LIVE BUILD</span>
+          <span>${proj.linkLabel === 'View Code' ? 'SOURCE' : 'LIVE BUILD'}</span>
         </div>
         <div class="work-body">
           <div>
@@ -220,7 +264,7 @@ function renderPortfolioProjects(filter = 'all') {
                   : ''
               }
               <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link">
-                Open Live Demo ↗
+                ${proj.linkLabel || 'Open Live Demo'} ↗
               </a>
             </div>
           </div>

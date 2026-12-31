@@ -5,8 +5,8 @@ const REALTY_CONFIG = {
   reraBadge: 'MAHARERA REG: P51900048210 • NEW TOWER LAUNCH',
   address: 'Plot 18, Worli Sea Face Road, Mumbai 400018',
   timings: 'Open All Days: 10:00 AM – 7:30 PM',
-  phoneDisplay: '+91 98765 43210',
-  whatsappNumber: '919876543210',
+  phoneDisplay: '+91 00000 00000',
+  whatsappNumber: '910000000000',
   mapLabel: '5 mins from Worli Sea Link',
   mapsUrl: 'https://maps.google.com/?q=Worli+Sea+Face+Mumbai',
   web3FormsKey: ''
@@ -148,9 +148,16 @@ function initVisitForm() {
         if (!res.ok) throw new Error('Submission failed');
       }
 
+      if (!REALTY_CONFIG.web3FormsKey) {
+        statusEl.classList.add('success');
+        statusEl.textContent = 'Demo only: nothing was sent or booked.';
+        form.reset();
+        return;
+      }
+
       statusEl.classList.add('success');
       statusEl.innerHTML = `
-        <strong>Request logged for ${name}!</strong>
+        <strong>Request logged for ${escapeHtml(name)}!</strong>
         Our relationship advisor will share the brochure shortly, or
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color: #8f631e; font-weight: 700; text-decoration: underline;">
           receive it instantly on WhatsApp
@@ -174,3 +181,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initUnitSelectors();
   initVisitForm();
 });
+
+// Demo guard: sample phone and WhatsApp links never open a real number.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+  if (!link) return;
+  e.preventDefault();
+  alert('Demo only: this is a sample template. No call or WhatsApp message is made.');
+}, true);
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
