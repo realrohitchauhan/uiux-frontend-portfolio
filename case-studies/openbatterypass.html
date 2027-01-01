@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenBatteryPass Studio — Case Study | Rohit Chauhan</title>
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://openbatterypass-studio.pages.dev" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
+        <a class="btn" href="https://github.com/realrohitchauhan/openbatterypass-studio" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Case Study • 2 Min Read</span>
+    <h1>OpenBatteryPass Studio: EU Battery Passport Builder</h1>
+    <p class="lead">
+      A browser-local tool for creating, validating, and exporting EU Battery Regulation (2023/1542) digital passports, static HTML/JSON-LD bundles, and printable QR labels without uploading supplier BOM data.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill">Zero Uploads (Browser RAM)</span>
+      <span class="meta-pill">75 Passing Tests</span>
+      <span class="meta-pill">CSV Import &amp; QR Export</span>
+    </div>
+
+    <section>
+      <h2>1. Problem &amp; Target User</h2>
+      <p>
+        Battery manufacturers, OEMs, and compliance engineers preparing for EU Battery Regulation 2023/1542 need to convert internal battery specs and CSV sheets into valid digital passport pages and QR labels.
+      </p>
+      <p>
+        Supplier BOMs and carbon-footprint records are sensitive, so teams avoid pasting them into unknown web services. At the same time, compliance forms must never silently guess or alter product data.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Before &amp; After Screenshots (Blank Form)</h2>
+      <p>Removed pre-filled compliance defaults so a blank passport starts empty until explicitly chosen by the user:</p>
+      <div class="compare-grid">
+        <div class="shot-card">
+          <span class="shot-label">Before • Pre-filled Defaults</span>
+          <img src="images/obp/before-blank.png" alt="OpenBatteryPass blank form pre-filling EV and NMC811 before fix" loading="lazy" />
+        </div>
+        <div class="shot-card">
+          <span class="shot-label after">After • Empty Until Chosen</span>
+          <img src="images/obp/after-blank.png" alt="OpenBatteryPass blank form starting unselected after fix" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Bugs Caught &amp; Fixed</h2>
+      <ul>
+        <li>
+          <strong>Chinese / non-ASCII model names were replaced with placeholder text on PDF labels:</strong> When a battery name contained Chinese characters, the PDF label generator substituted it with <code>"Model (EV) [UTF-8]"</code>, putting inaccurate text on a physical label. Now, if the label font cannot print the characters, no <code>label.pdf</code> is created.
+        </li>
+        <li>
+          <strong>Blank forms secretly pre-filled compliance answers:</strong> Opening a fresh form automatically selected <code>EV</code> category, <code>NMC811</code> chemistry, <code>Class B</code> carbon footprint, and <code>original</code> status. A user could export official-looking compliance fields without ever choosing them. All dropdowns now start unselected at <code>—</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Design Decisions &amp; Why</h2>
+      <ul>
+        <li><strong>Stop rather than substitute on physical labels:</strong> Printing guessed text on a compliance QR label is worse than failing clearly.</li>
+        <li><strong>Keep the rest of the export intact:</strong> When a label cannot be printed due to unsupported glyphs, the ZIP bundle still includes the full UTF-8 HTML passport and JSON-LD data alongside a clear <code>LABEL_NOT_GENERATED.txt</code> note.</li>
+        <li><strong>Empty until chosen:</strong> Compliance schemas require deliberate user selection, so defaults are removed from blank drafts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Division of Work (AI vs Me)</h2>
+      <div class="split-box">
+        <div class="role-card">
+          <h3>What AI Did</h3>
+          <p>
+            Built the initial validator, exporter, and test suite, identified both the label-substitution and blank-form-default bugs, wrote the patch and updated tests, and drafted the technical summary.
+          </p>
+        </div>
+        <div class="role-card">
+          <h3>What I Did</h3>
+          <p>
+            Set the privacy-first product scope, tested and reviewed the patch changes, verified all 75 tests and CI checks passed, merged the PR to production, deployed to Cloudflare Pages, and shared the live tool across developer and design channels.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. What Is Still Pending (Known Limits)</h2>
+      <div class="limits-box">
+        <ul>
+          <li><strong>Chinese / CJK PDF labels:</strong> Still unsupported until an embedded Unicode font is bundled into the PDF label generator.</li>
+          <li><strong>German umlauts on labels:</strong> Still transliterated as <code>ae</code>, <code>oe</code>, <code>ue</code> on generated PDF labels.</li>
+          <li><strong>Real compliance user testing:</strong> Verified via automated tests and headless browser checks; review by EU battery compliance practitioners and end users is still pending.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

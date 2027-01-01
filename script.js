@@ -37,6 +37,7 @@ const PORTFOLIO_PROJECTS = [
     pitch: 'Checks PDF accessibility (PDF/UA-1) in the browser, with a tag tree, page overlays and quick fixes. Files are not uploaded.',
     tags: ['Accessibility','TypeScript','Web Worker'],
     liveUrl: 'https://pdf-ua-xray.pages.dev/',
+    caseStudyUrl: './case-studies/pdf-ua-xray.html',
     linkLabel: 'Open Live App'
   },
   {
@@ -70,6 +71,7 @@ const PORTFOLIO_PROJECTS = [
     pitch: 'Turns battery data or CSV files into validated static passport pages and QR labels.',
     tags: ['Validator','CSV Import','i18n'],
     liveUrl: 'https://openbatterypass-studio.pages.dev',
+    caseStudyUrl: './case-studies/openbatterypass.html',
     linkLabel: 'Open Live App'
   },
   {
@@ -250,10 +252,10 @@ function renderCardHtml(proj) {
             <div class="work-foot-links">
               ${
                 proj.caseStudyUrl
-                  ? `<a href="${proj.caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="work-link work-link-alt">Case Study</a>`
+                  ? `<a href="${proj.caseStudyUrl}" class="work-link work-link-primary">Case Study</a>`
                   : ''
               }
-              <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link">
+              <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="work-link ${proj.caseStudyUrl ? 'work-link-alt' : ''}">
                 ${proj.linkLabel || 'Open Live Demo'} ↗
               </a>
             </div>

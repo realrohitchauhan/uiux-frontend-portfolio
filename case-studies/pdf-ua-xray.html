@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF-UA X-Ray — Case Study | Rohit Chauhan</title>
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://pdf-ua-xray.pages.dev/" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
+        <a class="btn" href="https://github.com/realrohitchauhan/pdf-ua-xray" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Case Study • 2 Min Read</span>
+    <h1>PDF-UA X-Ray: Browser-Only PDF Accessibility Checker</h1>
+    <p class="lead">
+      A zero-upload PDF accessibility inspector and metadata Quick-Fix workbench built for teams checking statements, invoices, and unpublished proofs against PDF/UA-1 and WCAG 2.2 AA rules.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill">Zero Uploads (Browser RAM)</span>
+      <span class="meta-pill">74 Passing Tests</span>
+      <span class="meta-pill">22+ Accessibility &amp; Contrast Checks</span>
+    </div>
+
+    <section>
+      <h2>1. Problem &amp; Target User</h2>
+      <p>
+        Designers, accessibility auditors, and finance/ops teams need to verify whether exported PDFs meet PDF/UA-1 and European Accessibility Act (EAA) rules before publishing.
+      </p>
+      <p>
+        Most online validators require uploading the PDF to a remote server, which blocks teams working with confidential client statements or unreleased drafts. Even when tags exist, automated checklists miss text reading out of order or failing contrast over tinted boxes.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Before &amp; After Screenshots</h2>
+      <p>Desktop (1440px) and mobile (390px) layout after switching small screens to one focused pane at a time:</p>
+      <div class="compare-grid">
+        <div class="shot-card">
+          <span class="shot-label">Before • Desktop (1440px)</span>
+          <img src="images/xray/before-1440.png" alt="PDF-UA X-Ray desktop view before fixes" loading="lazy" />
+        </div>
+        <div class="shot-card">
+          <span class="shot-label after">After • Desktop (1440px)</span>
+          <img src="images/xray/after-1440.png" alt="PDF-UA X-Ray desktop view after fixes" loading="lazy" />
+        </div>
+        <div class="shot-card">
+          <span class="shot-label">Before • Mobile (390px stacked 4,000px+)</span>
+          <img src="images/xray/before-390.png" alt="PDF-UA X-Ray mobile view stacked panes before fixes" loading="lazy" />
+        </div>
+        <div class="shot-card">
+          <span class="shot-label after">After • Mobile (390px 1-pane view)</span>
+          <img src="images/xray/after-390.png" alt="PDF-UA X-Ray mobile single pane preview after fixes" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Bugs Caught &amp; Fixed</h2>
+      <ul>
+        <li>
+          <strong>Hindi and special-character alt text corrupted saved PDFs:</strong> Typing Devanagari text (<code>बिक्री का चार्ट</code>), parentheses, or backslashes into Quick-Fix <code>/Alt</code> fields broke the saved PDF string. Switched <code>/Alt</code> and <code>/Lang</code> writes to UTF-16BE hex encoding so non-ASCII text survives intact.
+        </li>
+        <li>
+          <strong>Quick-Fix claimed "PDF/UA compliant" on broken files:</strong> Even when headings or table headers still failed, Quick-Fix stamped <code>pdfuaid:part="1"</code> into XMP metadata. It now merges existing XMP fields without overwriting them and refuses to write the PDF/UA claim while any check still fails.
+        </li>
+        <li>
+          <strong>Mobile usability and zoom-dependent contrast:</strong> Stacking all three panes on narrow screens pushed the PDF preview down below a 4,000px page, and zoomed-out canvases altered contrast pixel sampling. Small screens now show one pane at a time (Preview first), while contrast sampling always runs on a fixed <code>1.1x</code> render.
+        </li>
+        <li>
+          <strong>Silent breakage risk on digitally signed PDFs:</strong> Re-saving a PDF in the browser rewrites the file and invalidates existing cryptographic signatures. Added detection for signed AcroForm fields and <code>DocMDP</code> dictionaries so Quick-Fix warns users and requires confirmation before patching.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Design Decisions &amp; Why</h2>
+      <ul>
+        <li><strong>One pane at a time below 1024px:</strong> Users on phones need to see the document first; Tags, Preview, and Issues switch via tabs instead of endless vertical scrolling.</li>
+        <li><strong>Three side-by-side panes on desktop:</strong> Auditors compare tag structure, visual reading-order overlays, and rule failures simultaneously, so desktop preserves the full 3-pane split.</li>
+        <li><strong>Never write a false "compliant" label:</strong> Keeping <code>PDFUA-XMP-001</code> failing on broken documents is better than misleading a team before submission.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Division of Work (AI vs Me)</h2>
+      <div class="split-box">
+        <div class="role-card">
+          <h3>What AI Did</h3>
+          <p>
+            Generated the initial TypeScript/React codebase and test suite, uncovered the UTF-16BE, XMP, nested-table, Form XObject, and mobile layout bugs during code review, wrote regression tests, and drafted the technical notes.
+          </p>
+        </div>
+        <div class="role-card">
+          <h3>What I Did</h3>
+          <p>
+            Defined the zero-upload browser-only product scope and UI constraints; spotted the digital-signature invalidation tradeoff during review and requested the Quick-Fix signature warning guard; verified the PRs and 74 passing checks, merged to production, deployed on Cloudflare Pages, and handled feedback on LinkedIn.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. What Is Still Pending (Known Limits)</h2>
+      <div class="limits-box">
+        <ul>
+          <li><strong>Real user testing:</strong> Verified via automated tests and headless browser checks; testing with real accessibility practitioners, phones, Safari, and screen readers is still pending.</li>
+          <li><strong>Page-by-page contrast:</strong> Pixel contrast is sampled on viewed pages only, and exported reports do not yet flag unviewed pages.</li>
+          <li><strong>Signed PDFs:</strong> Uses full document re-serialization rather than ISO 32000-1 incremental updates, so patching a signed copy invalidates its signature (guarded by warning).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

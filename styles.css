@@ -573,14 +573,25 @@ section[id] {
   border-radius: 999px;
 }
 
+.work-link-primary {
+  background: var(--indigo);
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.work-link-primary:hover {
+  background: #4f46e5;
+}
+
 .work-link-alt {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(16, 185, 129, 0.45);
-  color: #a7f3d0;
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
 }
 
 .work-link-alt:hover {
-  background: #059669;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #64748b;
   color: #ffffff;
 }
 
