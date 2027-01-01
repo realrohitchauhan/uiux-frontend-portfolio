@@ -230,18 +230,8 @@ function applyAgencyConfig() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
-function renderPortfolioProjects(filter = 'all') {
-  const grid = document.getElementById('workGrid');
-  if (!grid) return;
-
-  const list =
-    filter === 'all'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === filter);
-
-  grid.innerHTML = list
-    .map(
-      (proj) => `
+function renderCardHtml(proj) {
+  return `
       <article class="work-card">
         <div class="work-banner" style="background: ${proj.bannerStyle}">
           <span>${proj.badge}</span>
@@ -270,9 +260,33 @@ function renderPortfolioProjects(filter = 'all') {
           </div>
         </div>
       </article>
-    `
-    )
-    .join('');
+    `;
+}
+
+function isFeaturedCoreProject(proj) {
+  return (
+    proj.category === 'tools' ||
+    proj.title.startsWith('Fauran')
+  );
+}
+
+function renderPortfolioProjects(templateFilter = 'all') {
+  const featuredGrid = document.getElementById('workGrid');
+  const templatesGrid = document.getElementById('templatesGrid');
+
+  if (featuredGrid) {
+    const featuredList = PORTFOLIO_PROJECTS.filter(isFeaturedCoreProject);
+    featuredGrid.innerHTML = featuredList.map(renderCardHtml).join('');
+  }
+
+  if (templatesGrid) {
+    const templatesAll = PORTFOLIO_PROJECTS.filter((p) => !isFeaturedCoreProject(p));
+    const list =
+      templateFilter === 'all'
+        ? templatesAll
+        : templatesAll.filter((p) => p.category === templateFilter);
+    templatesGrid.innerHTML = list.map(renderCardHtml).join('');
+  }
 }
 
 function initWorkFilters() {

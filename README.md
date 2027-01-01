@@ -12,17 +12,26 @@ A collection of 9 responsive web templates, interactive UX prototypes, and HTML 
 | **IronPulse Fitness (Local Gym)** | **AuraSmile Studio (Dental Clinic)** |
 | ![IronPulse Gym](./previews/ironpulse-preview.png) | ![AuraSmile Dental](./previews/aurasmile-preview.png) |
 
-## UX, E-Commerce & SaaS Builds
+## Core Browser Apps & UX Case Study (Featured)
 
 | Project | Summary | Live Demo |
 | :--- | :--- | :--- |
-| **Fauran** | Browser-first emergency delivery flow (no app install, phone-only booking, Receiver Pays, failure states) | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/) |
+| **PDF-UA X-Ray** | Browser-only PDF/UA-1, EAA & WCAG 2.2 AA accessibility checker and Quick-Fix studio | [Open Live App](https://pdf-ua-xray.pages.dev/) |
+| **OpenEN16931 Studio** | Zero-backend EU e-invoice validator & exporter for UBL 2.1 and UN/CEFACT CII XML | [Open Live App](https://openen16931-studio.pages.dev/) |
+| **ODD PAGE** | Offline-capable PDF toolkit (merge, split, exact-KB compress, pixel redact) | [Open Live App](https://realrohitchauhan.github.io/odd-page/) |
+| **OpenBatteryPass Studio** | Browser-local EU Battery Passport builder, validator, and QR/static exporter | [Open Live App](https://openbatterypass-studio.pages.dev) |
+| **Fauran** | Browser-first emergency delivery UX prototype (no app install, phone-only booking, Receiver Pays, failure states) | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/fauran-emergency-delivery/) |
+
+## Freelance & UI Templates (Sample Demos)
+
+| Project | Summary | Live Demo |
+| :--- | :--- | :--- |
 | **ODD NINE** | Streetwear sneaker store with an A4 foot-size finder, live shoelace customizer, and cart drawer | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/odd-nine-footwear/) |
 | **StrataIQ** | Two-part B2B SaaS concept with an ARR ROI calculator and an interactive analytics console (`app.html`) | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/strataiq-heavy-saas/) |
 | **PulseFlow** | SaaS landing page with clickable workspace tabs in the hero and a monthly/annual pricing switch | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/pulseflow-saas-demo/) |
 | **HTML Email Templates** | 4 responsive table-based, inline-CSS email templates inside an interactive Desktop/Mobile preview gallery | [Open Demo](https://realrohitchauhan.github.io/uiux-frontend-portfolio/html-email-templates/) |
 
-## Business & Landing Page Templates
+## Business & Landing Page Templates (Sample Demos)
 
 | Project | Niche | Live Demo |
 | :--- | :--- | :--- |
