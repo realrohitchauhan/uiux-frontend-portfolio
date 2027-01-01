@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODD PAGE — Case Study | Rohit Chauhan</title>
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://realrohitchauhan.github.io/odd-page/" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
+        <a class="btn" href="https://github.com/realrohitchauhan/odd-page" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Case Study • 2 Min Read</span>
+    <h1>ODD PAGE: Private Offline PDF Toolkit</h1>
+    <p class="lead">
+      A zero-upload PDF workbench for merging, splitting, hitting strict exam/visa KB limits, and permanently redacting sensitive numbers directly in browser memory.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill">0 KB Sent (Offline PWA)</span>
+      <span class="meta-pill">Exact-KB Target Mode</span>
+      <span class="meta-pill">Pixel-Burn Redaction</span>
+    </div>
+
+    <section>
+      <h2>1. Problem &amp; Target User</h2>
+      <p>
+        Students, job applicants, and everyday users submitting government, exam, and visa forms constantly hit strict file-size caps like <code>100 KB</code> or <code>200 KB</code>, or need to black out Aadhaar, PAN, and bank numbers on PDFs.
+      </p>
+      <p>
+        Typical free PDF websites upload files to remote servers, impose daily task limits, offer vague "Low / Medium / High" compression presets that miss portal limits, or draw black boxes over text without actually removing the hidden text underneath.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Live Workbench Screenshot</h2>
+      <p>Dark-mode workbench on <code>06 True Redact &amp; Scrub</code> showing the full-page pixel-flatten safeguard:</p>
+      <div class="shot-card" style="margin-top: 1rem;">
+        <span class="shot-label after">True Redact &amp; Scrub • Dark Mode</span>
+        <img src="images/oddpage/redact-dark.png" alt="ODD PAGE dark mode showing True Redact & Scrub with Flatten all pages safeguard" loading="lazy" />
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Bugs Caught &amp; Fixed</h2>
+      <ul>
+        <li>
+          <strong>Redacted PDFs could leak hidden text through internal links:</strong> When "Flatten all" was unchecked, copying unredacted pages with internal links could carry removed text from the redacted page into the output PDF. Fixed by flattening every page into pixels whenever any redaction box is drawn and stripping PDF metadata.
+        </li>
+        <li>
+          <strong>Users were not warned that compressed PDFs lose selectable text:</strong> Exact-KB compression rasterizes pages into compressed images so text cannot be selected and links stop working. Added a clear on-screen notice before compression runs.
+        </li>
+        <li>
+          <strong>Offline reliability &amp; theme comfort:</strong> Self-hosted <code>pdf-lib</code>, <code>pdf.js</code>, and <code>JSZip</code> with zero external CDNs, updated service worker caching, and added a persistent dark/light theme toggle.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Design Decisions &amp; Why</h2>
+      <ul>
+        <li><strong>Exact-KB binary search instead of quality sliders:</strong> Users filling portals care about "Under 100 KB" or "Under 200 KB", not arbitrary compression percentages.</li>
+        <li><strong>Pixel-burn every page when redacting:</strong> Prioritized zero data leaks over keeping selectable text on adjacent pages.</li>
+        <li><strong>Explicit memory-wipe &amp; "0 KB Sent" status:</strong> Gives clear reassurance that files stay in RAM and vanish when cleared or when the tab closes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Division of Work (AI vs Me)</h2>
+      <div class="split-box">
+        <div class="role-card">
+          <h3>What AI Did</h3>
+          <p>
+            Built the client-side <code>pdf-lib</code> / <code>pdf.js</code> / <code>JSZip</code> engine, discovered the internal-link redaction leak during code review, and implemented the flatten-all fix, compress warning, and dark mode.
+          </p>
+        </div>
+        <div class="role-card">
+          <h3>What I Did</h3>
+          <p>
+            Defined the India-focused exam/visa KB targets, zero-storage UX ("0 KB Sent", memory wipe, non-intrusive Chai button), and priority ordering of the 6 tools; tested and pushed the updates to GitHub Pages and verified the live redaction, compression warning, and dark-mode toggle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. What Is Still Pending (Known Limits)</h2>
+      <div class="limits-box">
+        <ul>
+          <li><strong>Real user testing:</strong> Verified via live browser QA; usability testing with 2–5 everyday users (students and cyber cafe operators) is still pending.</li>
+          <li><strong>Vector text after redaction/compression:</strong> Because both modes rasterize pages for safety and target-KB accuracy, exported PDFs do not retain selectable text or clickable links.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

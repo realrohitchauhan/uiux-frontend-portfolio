@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenEN16931 Studio — Case Study | Rohit Chauhan</title>
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://openen16931-studio.pages.dev/" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
+        <a class="btn" href="https://github.com/realrohitchauhan/openen16931-studio" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Case Study • 2 Min Read</span>
+    <h1>OpenEN16931 Studio: Browser-Local EU E-Invoice Validator</h1>
+    <p class="lead">
+      A zero-backend EN 16931 e-invoice validator, structured viewer, and exporter for UBL 2.1 (Invoice / CreditNote) and UN/CEFACT CII XML documents running inside browser RAM.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill">Zero Uploads (Web Worker)</span>
+      <span class="meta-pill">UBL 2.1 &amp; CII D16B</span>
+      <span class="meta-pill">XXE &amp; VAT Math Checks</span>
+    </div>
+
+    <section>
+      <h2>1. Problem &amp; Target User</h2>
+      <p>
+        Accountants, ERP engineers, and finance teams working with European EN 16931 e-invoices need to catch missing fields, VAT mismatches, and XML syntax issues before sending invoices over PEPPOL or national portals.
+      </p>
+      <p>
+        Real supplier and client invoices contain sensitive tax IDs, bank details, and pricing, so teams cannot upload raw XML files to unverified cloud validators.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Live Workbench Screenshots</h2>
+      <p>Initial zero-upload entry state and live diagnostics on the built-in <code>Broken VAT/Fields</code> demo invoice:</p>
+      <div class="compare-grid">
+        <div class="shot-card">
+          <span class="shot-label">Entry • Awaiting XML &amp; Demo Samples</span>
+          <img src="images/en16931/home-empty.png" alt="OpenEN16931 Studio initial workbench with XML dropzone and demo samples" loading="lazy" />
+        </div>
+        <div class="shot-card">
+          <span class="shot-label after">Diagnostics • Broken VAT &amp; Field Errors</span>
+          <img src="images/en16931/broken-diagnostics.png" alt="OpenEN16931 Studio showing BR-09, CALC-LINE, BR-S-09, and BR-CO-16 failures" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Edge Cases &amp; Safeguards Built</h2>
+      <ul>
+        <li>
+          <strong>XML entity / XXE injection risk:</strong> Browser DOM parsers can mishandle malicious DTDs or entities. Built a zero-DOM TypeScript XML parser that rejects <code>&lt;!DOCTYPE&gt;</code>, <code>&lt;!ENTITY&gt;</code>, and illegal control bytes before any rule runs.
+        </li>
+        <li>
+          <strong>Large XML files freezing the tab:</strong> Added a pre-read file-size guard (warns at <code>2.00 MB</code>, blocks above <code>15.00 MB</code>) and moved parsing into a locally bundled Web Worker so the UI stays responsive.
+        </li>
+        <li>
+          <strong>Silent arithmetic &amp; VAT rounding errors:</strong> Checks mandatory core fields (<code>BR-02</code>–<code>BR-27</code>), line net math (<code>CALC-LINE</code>), and VAT breakdown rounding within <code>0.01</code> (<code>BR-CO-10</code>–<code>BR-CO-17</code>) with clickable XML line/column jump targets, plus CSP-locked HTML/PDF exports with zero <code>innerHTML</code>.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Design Decisions &amp; Why</h2>
+      <ul>
+        <li><strong>Three focused tabs (Validate &amp; Diagnostics, Invoice &amp; XML, Export):</strong> Separates triage, source-line inspection, and report downloads without cluttering one screen.</li>
+        <li><strong>Three synthetic DEMO samples:</strong> Users can break rules immediately (<code>Valid UBL 2.1</code>, <code>Valid CII</code>, <code>Broken VAT/Fields</code>) without hunting for test XML files.</li>
+        <li><strong>Honest beta pre-check label:</strong> Clearly states that it catches structural and math errors locally before submission and does not replace accredited PEPPOL / national Schematron certification.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Division of Work (AI vs Me)</h2>
+      <div class="split-box">
+        <div class="role-card">
+          <h3>What AI Did</h3>
+          <p>
+            Implemented the TypeScript/React codebase, zero-DOM XML parser, EN 16931 rule engine, CSP-escaped exporters, and unit/E2E test suite.
+          </p>
+        </div>
+        <div class="role-card">
+          <h3>What I Did</h3>
+          <p>
+            Defined the browser-local privacy scope, deployed and verified the live Cloudflare Pages build, configured GitHub branch protection and repo metadata, verified sample diagnostics in the live UI, and handled product sharing across developer and design channels.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. What Is Still Pending (Known Limits)</h2>
+      <div class="limits-box">
+        <ul>
+          <li><strong>Accredited Schematron parity:</strong> Positioned as a fast pre-check rather than a full national CIUS or PEPPOL BIS Billing 3.0 Schematron validator.</li>
+          <li><strong>Real user testing:</strong> Verified via unit tests and live browser QA; feedback from practicing EU accountants and e-invoicing developers is still pending.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

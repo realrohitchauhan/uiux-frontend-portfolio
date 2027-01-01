@@ -49,6 +49,7 @@ const PORTFOLIO_PROJECTS = [
     pitch: 'Validates and previews EU e-invoices (UBL and CII XML) in the browser. Beta pre-check of EN 16931 rules.',
     tags: ['XML Parser','React','Tests'],
     liveUrl: 'https://openen16931-studio.pages.dev/',
+    caseStudyUrl: './case-studies/openen16931.html',
     linkLabel: 'Open Live App'
   },
   {
@@ -60,6 +61,7 @@ const PORTFOLIO_PROJECTS = [
     pitch: 'Merge, compress to a target KB and redact PDFs without uploading them.',
     tags: ['PDF','Offline','Vanilla JS'],
     liveUrl: 'https://realrohitchauhan.github.io/odd-page/',
+    caseStudyUrl: './case-studies/odd-page.html',
     linkLabel: 'Open Live App'
   },
   {
