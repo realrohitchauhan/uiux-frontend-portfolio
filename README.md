@@ -33,7 +33,7 @@ A collection of 9 responsive web templates, interactive UX prototypes, and HTML 
 
 ## Running Locally
 
-Clone the repository and open `index.html` (which redirects to [`verve-saas-agency-demo/`](./verve-saas-agency-demo/)) or start a static server from the root folder:
+Clone the repository and open `index.html` or start a static server from the root folder:
 
 ```bash
 python -m http.server 8000

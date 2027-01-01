@@ -1,6 +1,6 @@
 # UI/UX & Frontend Portfolio Hub (`verve-saas-agency-demo`)
 
-**Live Site:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/verve-saas-agency-demo/
+**Live Site:** https://realrohitchauhan.github.io/uiux-frontend-portfolio/
 
 ## Overview
 

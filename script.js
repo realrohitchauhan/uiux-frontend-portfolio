@@ -81,8 +81,8 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Urgent delivery with zero app install and zero upfront signup. Includes WhatsApp-first verification, Receiver Pays UPI flow, 4-digit handover PIN, and 5 failure-state simulators.',
     tags: ['5 Core Screens', '5 Edge Cases', 'No-App UX'],
-    liveUrl: '../fauran-emergency-delivery/index.html',
-    caseStudyUrl: '../fauran-emergency-delivery/case-study.html'
+    liveUrl: './fauran-emergency-delivery/index.html',
+    caseStudyUrl: './fauran-emergency-delivery/case-study.html'
   },
   {
     title: 'ODD NINE — Precision Fit Sneakers & Lace Lab',
@@ -93,7 +93,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Streetwear sneaker storefront solving size returns with an A4 Smart Size Finder, live SVG shoelace color/pattern customizer, angle views, and slide-out cart drawer.',
     tags: ['Lace Customizer', 'A4 Size Finder', 'Cart Drawer'],
-    liveUrl: '../odd-nine-footwear/index.html'
+    liveUrl: './odd-nine-footwear/index.html'
   },
   {
     title: 'StrataIQ — AI Revenue & Retention SaaS',
@@ -104,7 +104,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Two-part enterprise SaaS suite: marketing site with live ARR ROI simulator & SDK switcher, paired with an interactive multi-view dashboard (`app.html`), CSV export & Ctrl+K.',
     tags: ['Live Sandbox App', 'ROI Calculator', 'CSV Export'],
-    liveUrl: '../strataiq-heavy-saas/index.html'
+    liveUrl: './strataiq-heavy-saas/index.html'
   },
   {
     title: 'PulseFlow — Client Ops Portal SaaS',
@@ -115,7 +115,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Linear-inspired product landing page featuring an interactive live workspace tab preview (`Overview`, `Deliverables`, `Invoices`) and Monthly/Annual (Save 20%) toggle.',
     tags: ['Interactive UI Tabs', 'Billing Toggle', 'Dark SaaS'],
-    liveUrl: '../pulseflow-saas-demo/index.html'
+    liveUrl: './pulseflow-saas-demo/index.html'
   },
   {
     title: 'IronPulse — Gym & Fitness Studio',
@@ -126,7 +126,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Bold athletic gym website built to convert local visitors into 3-day free trial leads with ₹ membership tiers, transformation proof, and instant pre-filled WhatsApp booking.',
     tags: ['₹ Plans', 'Trial Lead Form', 'WhatsApp CTA'],
-    liveUrl: '../ironpulse-gym-demo/index.html'
+    liveUrl: './ironpulse-gym-demo/index.html'
   },
   {
     title: 'AuraSmile — Gen-Z Dental Studio',
@@ -137,7 +137,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Calm mint-and-ivory clinic experience replacing boring hospital templates with a Bento treatment grid, transparent ₹ packages, and 30-second slot booking.',
     tags: ['Bento Treatments', 'Slot Booking', 'Gen-Z Wellness'],
-    liveUrl: '../aurasmile-dental-demo/index.html'
+    liveUrl: './aurasmile-dental-demo/index.html'
   },
   {
     title: 'Roast & Crumb — Specialty Cafe & Bakery',
@@ -148,7 +148,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'Warm espresso editorial cafe showcase featuring an interactive filterable menu (`Coffee`, `Bakes`, `Plates`), remote-work perks, catering boxes, and table reservations.',
     tags: ['Menu Filter', 'Table Booking', 'Warm Serif'],
-    liveUrl: '../roast-crumb-cafe-demo/index.html'
+    liveUrl: './roast-crumb-cafe-demo/index.html'
   },
   {
     title: 'Skyline Residences — Luxury Real Estate',
@@ -159,7 +159,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       'High-trust residential tower showcase with RERA badge, interactive 2/3/4 BHK unit filters, lifestyle amenities, and brochure + site-visit lead capture.',
     tags: ['Unit Filters', 'Brochure Leads', 'Luxury UI'],
-    liveUrl: '../skyline-realty-demo/index.html'
+    liveUrl: './skyline-realty-demo/index.html'
   },
   {
     title: 'HTML Email Templates (4-Pack)',
@@ -170,7 +170,7 @@ const PORTFOLIO_PROJECTS = [
     pitch:
       '4 table-based, inline-CSS email templates (ODD NINE Launch, Fauran Receipt, Roast & Crumb Offer, PulseFlow Onboarding) inside an interactive Desktop/Mobile inbox previewer.',
     tags: ['Table HTML', 'Inline CSS', 'Desktop/Mobile Preview'],
-    liveUrl: '../html-email-templates/index.html'
+    liveUrl: './html-email-templates/index.html'
   }
 ];
 
